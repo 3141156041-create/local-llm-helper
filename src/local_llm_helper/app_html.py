@@ -172,6 +172,92 @@ _ROWS = {
 UI = {lang: dict(zip(_KEYS, row)) for lang, row in _ROWS.items()}
 assert all(len(row) == len(_KEYS) for row in _ROWS.values())
 
+
+_EXTRA_KEYS = ["detecting", "redetect", "disk_free", "best_title",
+               "best_deploy", "update_catalog", "check_update",
+               "catalog_updated", "up_to_date", "new_version",
+               "download_update", "updating", "disk_low", "serve_failed",
+               "cancel_deploy", "hw_failed", "version_label", "busy"]
+_EXTRA_ROWS = {
+ "zh-CN": ["正在自动检测这台电脑…", "重新检测", "磁盘可用", "最适合这台电脑",
+   "一键部署这个模型", "更新模型列表", "检查软件更新", "模型列表已更新",
+   "已是最新版", "有新版", "下载新版", "正在更新…",
+   "磁盘空间不足：需要约 {need} GB，可用 {free} GB",
+   "Ollama 服务启动失败，请重试或重启电脑后再试", "取消部署",
+   "没检测到硬件信息，推荐可能不准，可点重新检测", "版本",
+   "已有模型正在部署，等它完成或先取消"],
+ "en": ["Detecting this computer…", "Re-detect", "Disk free", "Best for this computer",
+   "Deploy this model in one click", "Update model list", "Check for updates",
+   "Model list updated", "Already up to date", "New version", "Download update",
+   "Updating…", "Not enough disk: needs ~{need} GB, {free} GB free",
+   "Ollama service failed to start — retry or restart the computer",
+   "Cancel deploy", "Hardware not detected; picks may be off — try re-detect",
+   "Version", "Another model is deploying; wait or cancel it first"],
+ "ja": ["このPCを検出中…", "再検出", "ディスク空き", "このPCに最適",
+   "このモデルをワンクリック導入", "モデル一覧を更新", "ソフトウェア更新を確認",
+   "モデル一覧を更新しました", "最新版です", "新バージョン", "新版をダウンロード",
+   "更新中…", "ディスク不足：約{need}GB必要、空き{free}GB",
+   "Ollamaサービス起動失敗 — 再試行してください", "導入をキャンセル",
+   "ハードウェア未検出 — 再検出してください", "バージョン",
+   "別のモデルを導入中です"],
+ "ko": ["이 컴퓨터 감지 중…", "다시 감지", "디스크 여유", "이 컴퓨터에 최적",
+   "이 모델 원클릭 배포", "모델 목록 업데이트", "소프트웨어 업데이트 확인",
+   "모델 목록 업데이트됨", "최신 버전입니다", "새 버전", "새 버전 다운로드",
+   "업데이트 중…", "디스크 부족: 약 {need}GB 필요, 여유 {free}GB",
+   "Ollama 서비스 시작 실패 — 다시 시도하세요", "배포 취소",
+   "하드웨어 감지 실패 — 다시 감지해 보세요", "버전", "다른 모델 배포 중입니다"],
+ "es": ["Detectando este equipo…", "Volver a detectar", "Disco libre", "Ideal para este equipo",
+   "Instalar este modelo en un clic", "Actualizar lista de modelos",
+   "Buscar actualizaciones", "Lista de modelos actualizada", "Ya está actualizado",
+   "Nueva versión", "Descargar actualización", "Actualizando…",
+   "Disco insuficiente: necesita ~{need} GB, libres {free} GB",
+   "Ollama no arrancó — reintenta o reinicia el equipo", "Cancelar instalación",
+   "Hardware no detectado; prueba volver a detectar", "Versión",
+   "Otro modelo se está instalando"],
+ "fr": ["Détection de cet ordinateur…", "Redétecter", "Disque libre", "Idéal pour cet ordinateur",
+   "Installer ce modèle en un clic", "Mettre à jour la liste des modèles",
+   "Rechercher des mises à jour", "Liste des modèles mise à jour", "Déjà à jour",
+   "Nouvelle version", "Télécharger la mise à jour", "Mise à jour…",
+   "Disque insuffisant : ~{need} Go requis, {free} Go libres",
+   "Ollama n'a pas démarré — réessayez ou redémarrez", "Annuler l'installation",
+   "Matériel non détecté ; essayez de redétecter", "Version",
+   "Un autre modèle est en cours d'installation"],
+ "de": ["Dieser Rechner wird erkannt…", "Erneut erkennen", "Festplatte frei",
+   "Am besten für diesen Rechner", "Dieses Modell per Klick installieren",
+   "Modellliste aktualisieren", "Nach Updates suchen", "Modellliste aktualisiert",
+   "Bereits aktuell", "Neue Version", "Update herunterladen", "Aktualisiert…",
+   "Zu wenig Speicher: ~{need} GB nötig, {free} GB frei",
+   "Ollama-Dienst startete nicht — erneut versuchen oder neu starten",
+   "Installation abbrechen", "Hardware nicht erkannt; erneut erkennen",
+   "Version", "Ein anderes Modell wird gerade installiert"],
+ "pt": ["Detectando este computador…", "Detectar de novo", "Disco livre",
+   "Ideal para este computador", "Instalar este modelo em um clique",
+   "Atualizar lista de modelos", "Verificar atualizações",
+   "Lista de modelos atualizada", "Já está atualizado", "Nova versão",
+   "Baixar atualização", "Atualizando…",
+   "Disco insuficiente: precisa de ~{need} GB, livres {free} GB",
+   "Ollama não iniciou — tente de novo ou reinicie", "Cancelar instalação",
+   "Hardware não detectado; tente detectar de novo", "Versão",
+   "Outro modelo está sendo instalado"],
+ "ru": ["Определение этого компьютера…", "Определить снова", "Свободно на диске",
+   "Лучшее для этого компьютера", "Установить эту модель в один клик",
+   "Обновить список моделей", "Проверить обновления", "Список моделей обновлён",
+   "Уже последняя версия", "Новая версия", "Скачать обновление", "Обновление…",
+   "Мало места: нужно ~{need} ГБ, свободно {free} ГБ",
+   "Служба Ollama не запустилась — повторите или перезагрузите компьютер",
+   "Отменить установку", "Железо не определено; попробуйте снова", "Версия",
+   "Другая модель уже устанавливается"],
+ "ar": ["جارٍ كشف هذا الحاسوب…", "إعادة الكشف", "مساحة القرص الحرة", "الأفضل لهذا الحاسوب",
+   "تثبيت هذا النموذج بنقرة واحدة", "تحديث قائمة النماذج", "التحقق من تحديثات البرنامج",
+   "حُدّثت قائمة النماذج", "أنت على أحدث إصدار", "إصدار جديد", "تنزيل التحديث",
+   "جارٍ التحديث…", "مساحة غير كافية: يلزم نحو {need} غيغابايت، الحر {free}",
+   "فشل بدء خدمة Ollama — حاول مجددًا أو أعد تشغيل الحاسوب", "إلغاء التثبيت",
+   "لم يُكشف العتاد؛ جرّب إعادة الكشف", "الإصدار", "نموذج آخر قيد التثبيت"],
+}
+for _lang, _row in _EXTRA_ROWS.items():
+    assert len(_row) == len(_EXTRA_KEYS), _lang
+    UI[_lang].update(dict(zip(_EXTRA_KEYS, _row)))
+
 HTML = r"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -245,6 +331,15 @@ border-radius:999px;padding:6px 20px;min-width:78px}
 .get.big{background:var(--blue);color:#fff;padding:9px 32px;font-size:14px}
 .get.big:hover{opacity:.88}
 .ghost{border:1px solid var(--line);border-radius:999px;padding:7px 18px;font-size:13px;font-weight:500}
+.sidebtn{display:block;width:100%;text-align:left;padding:6px 10px;border-radius:7px;
+font-size:13px;color:var(--link)}
+.sidebtn:hover{background:var(--hover)} .sidebtn:disabled{color:var(--sub)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;
+padding:22px;margin-top:26px;display:flex;gap:18px;align-items:center}
+.hero h2{font-size:19px} .hero .rmid{min-width:0}
+.banner{display:none;background:var(--pill);border-radius:12px;padding:12px 16px;
+margin-top:20px;font-size:13px;align-items:center;gap:12px}
+.banner.show{display:flex} .banner b{flex:1}
 .note{color:var(--sub);font-size:13px;padding:26px 2px;text-align:center}
 .back{color:var(--link);font-size:14px;margin-bottom:22px;display:inline-block}
 .dhead{display:flex;gap:24px;align-items:center}
@@ -294,6 +389,9 @@ opacity:0;pointer-events:none;transition:.22s;max-width:82vw;text-align:center;z
     <div id="nav"></div>
     <div class="sidehead" id="hwhead"></div>
     <div class="hw" id="hw"></div>
+    <button class="sidebtn" id="redetect"></button>
+    <button class="sidebtn" id="updcat"></button>
+    <button class="sidebtn" id="updsw"></button>
     <div class="spacer"></div>
     <select id="lang" aria-label="language"></select>
     <div class="sidefoot" id="sidefoot"></div>
@@ -332,9 +430,24 @@ async function api(path, body){
   if (!r.ok) throw new Error(data.error || r.status);
   return data;
 }
-async function load(){ state = await api("/api/state?lang="+encodeURIComponent(lang));
+let updateInfo = null, autoChecked = false;
+async function load(refresh){
+  if (!state) $("#main").innerHTML =
+    `<div class="page"><div class="note">${esc(ui().detecting)}</div></div>`;
+  state = await api("/api/state?lang="+encodeURIComponent(lang) +
+                    (refresh ? "&refresh=1" : ""));
   if (!chatTag && state.installed.length) chatTag = state.installed[0];
-  renderSide(); render(); }
+  renderSide(); render();
+  if (!autoChecked){ autoChecked = true; autoUpdate(); }
+}
+async function autoUpdate(){
+  try{ const r = await api("/api/update-catalog", {});
+    if (r.ok && r.changed){ toast(ui().catalog_updated); await load(); }
+  }catch(e){}
+  try{ updateInfo = await api("/api/check-update", {});
+    if (updateInfo.update) render();
+  }catch(e){}
+}
 function renderSide(){
   const u = ui();
   document.documentElement.lang = lang;
@@ -350,9 +463,31 @@ function renderSide(){
     $("#hw").innerHTML =
       `<b>${esc(h.os)}</b> · ${esc(h.cpu)}<br>${u.ram} <b>${h.ram_gb} GB</b>` +
       (h.vram_gb ? ` · ${u.vram} <b>${h.vram_gb} GB</b>` : "") +
-      `<br>${esc(h.gpu)}<br><span class="dot ${state.ollama?"ok":""}"></span>` +
-      esc(state.ollama ? u.ollama_ready : u.ollama_missing);
+      `<br>${esc(h.gpu)}` +
+      (h.disk_free_gb ? `<br>${esc(u.disk_free)} <b>${h.disk_free_gb} GB</b>` : "") +
+      (h.detected === false ? `<br>${esc(u.hw_failed)}` : "") +
+      `<br><span class="dot ${state.ollama?"ok":""}"></span>` +
+      esc(state.ollama ? u.ollama_ready : u.ollama_missing) +
+      `<br>${esc(u.version_label)} ${esc(state.version || "")}`;
   }
+  const rd = $("#redetect"); rd.textContent = "↻ " + u.redetect;
+  rd.onclick = async ()=>{ rd.disabled = true; rd.textContent = u.detecting;
+    try{ await load(true); }catch(e){ toast(String(e.message||e)); }
+    rd.disabled = false; };
+  const uc = $("#updcat"); uc.textContent = "↓ " + u.update_catalog;
+  uc.onclick = async ()=>{ uc.disabled = true; uc.textContent = u.updating;
+    try{ const r = await api("/api/update-catalog", {});
+      toast(r.ok ? u.catalog_updated + " · " + r.count : (r.error || u.failed));
+      if (r.ok) await load();
+    }catch(e){ toast(String(e.message||e)); }
+    uc.disabled = false; renderSide(); };
+  const us = $("#updsw"); us.textContent = "↓ " + u.check_update;
+  us.onclick = async ()=>{ us.disabled = true; us.textContent = u.updating;
+    try{ updateInfo = await api("/api/check-update", {});
+      if (updateInfo.update){ render(); toast(u.new_version + " " + updateInfo.latest); }
+      else toast(updateInfo.error || u.up_to_date);
+    }catch(e){ toast(String(e.message||e)); }
+    us.disabled = false; renderSide(); };
   const sel = $("#lang");
   sel.innerHTML = Object.keys(UI).map(l =>
     `<option value="${l}" ${l===lang?"selected":""}>${LANG_NAMES[l]}</option>`).join("");
@@ -392,8 +527,20 @@ function render(){
   if (use !== "all") models = models.filter(m => m.strengths.includes(use));
   if (query) models = models.filter(m =>
     (m.name+" "+m.platform+" "+m.tag).toLowerCase().includes(query));
+  const best = state.models.find(m => m.tag === state.best_tag);
+  const banner = updateInfo && updateInfo.update
+    ? `<div class="banner show"><b>${esc(u.new_version)} ${esc(updateInfo.latest)}</b>
+       <button class="get" id="dlupd">${esc(u.download_update)}</button></div>` : "";
+  const hero = (!installedOnly && best) ? `<div class="hero">${iconHTML(best)}
+    <div class="rmid"><div class="rmeta">${esc(u.best_title)}</div>
+    <h2>${esc(best.name)}</h2><div class="rtag">${esc(best.note)}</div>
+    <div class="rmeta">${best.size_gb} GB ·
+      <span class="tier-${best.tier}">${esc(u["tier_"+best.tier])}</span></div></div>
+    ${best.installed ? getBtn(best)
+      : `<button class="get big" data-get="${esc(best.tag)}">${esc(u.best_deploy)}</button>`}
+    </div>` : "";
   main.innerHTML = `<div class="page">
-    <h1>${esc(installedOnly ? u.nav_installed : u.title)}</h1>
+    <h1>${esc(installedOnly ? u.nav_installed : u.title)}</h1>${banner}${hero}
     <div class="lede">${esc(u.sub)}</div>
     <div class="searchbox"><input id="q" placeholder="${esc(u.search)}" value="${esc(query)}"></div>
     <div class="tabs">${USES.map(k=>`<button class="tab ${use===k?"on":""}" data-use="${k}">
@@ -405,6 +552,12 @@ function render(){
     ${models.length ? `<div class="grid">${models.map(row).join("")}</div>`
       : `<div class="note">${esc(installedOnly?u.installed_empty:"—")}</div>`}
     </section></div>`;
+  const dl = $("#dlupd");
+  if (dl) dl.onclick = async ()=>{ dl.disabled = true; dl.textContent = u.updating;
+    try{ const r = await api("/api/download-update", {});
+      toast(r.path || u.done);
+    }catch(e){ toast(String(e.message||e)); }
+    dl.disabled = false; dl.textContent = u.download_update; };
   const q = $("#q");
   q.oninput = ()=>{ query = q.value.trim().toLowerCase();
     const pos = q.selectionStart; render();
@@ -428,7 +581,8 @@ function renderDetail(main){
              ${esc(running?u.deploying+" "+(job.progress||0)+"%":u.get)}</button>`}
       </div>
       ${running?`<div class="prog"><i style="width:${job.progress||0}%"></i></div>
-        <div class="progtext">${esc(job.message||"")}</div>`:""}
+        <div class="progtext">${esc(job.message||"")}
+        <button class="ghost" id="canceldeploy">${esc(u.cancel_deploy)}</button></div>`:""}
     </div></div>
     <section><div class="sec-head"><h2>${esc(u.details)}</h2></div>
     <p class="desc">${esc(m.note)}</p>
@@ -438,6 +592,9 @@ function renderDetail(main){
       <div><dt>${esc(u.platform)}</dt><dd>${esc(m.platform)}</dd></div>
       <div><dt>${esc(u.tag)}</dt><dd>${esc(m.tag)}</dd></div>
     </dl></section></div>`;
+  const cd = $("#canceldeploy");
+  if (cd) cd.onclick = async ()=>{ await api("/api/cancel",{id:job.id});
+    job = null; await load(); view={kind:"detail",tag:m.tag}; renderSide(); render(); };
   $("#back").onclick = ()=>{ view={kind:"discover"}; renderSide(); render(); };
   bindRows(main);
   const gc = $("#gochat"); if (gc) gc.onclick=()=>{ chatTag=m.tag;
@@ -483,11 +640,14 @@ $("#mok").onclick=async()=>{ $("#modal").classList.remove("show");
   if (modalOk) await modalOk(); };
 function confirmDeploy(tag){
   const u=ui(), m=state.models.find(x=>x.tag===tag);
-  confirmModal(u.confirm_title,
-    u.confirm_body.replace("{name}",m.name).replace("{size}",m.size_gb),
+  let body = u.confirm_body.replace("{name}",m.name).replace("{size}",m.size_gb);
+  const free = state.hardware.disk_free_gb;
+  if (free && free < m.size_gb * 1.15)
+    body += " " + u.disk_low.replace("{need}", m.size_gb).replace("{free}", free);
+  confirmModal(u.confirm_title, body,
     async ()=>{ try{ job = await api("/api/deploy",{tag,lang});
         view={kind:"detail",tag}; renderSide(); render(); pollJob();
-      }catch(e){ toast(String(e.message||e)); } });
+      }catch(e){ toast(e.message === "busy" ? u.busy : String(e.message||e)); } });
 }
 async function pollJob(){
   if (!job) return;

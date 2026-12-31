@@ -22,12 +22,13 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import installer
+from . import __version__, installer, updates
 from .app_html import HTML, UI
-from .catalog import CATALOG
 from .hardware import detect
 from .i18n import DEFAULT_LANG, detect_lang, model_note, normalize_lang
 from .recommend import recommend, tier
+
+CATALOG = updates.current_catalog()[1]
 
 TITLE = "Local LLM"
 OLLAMA_API = "http://127.0.0.1:11434"
@@ -58,9 +59,9 @@ def render_html(lang=DEFAULT_LANG):
                 .replace("__DEFAULT_LANG__", normalize_lang(lang)))
 
 
-def hardware():
+def hardware(refresh=False):
     global _hw_cache
-    if _hw_cache is None:
+    if _hw_cache is None or refresh:
         _hw_cache = detect()
     return _hw_cache
 
@@ -74,11 +75,11 @@ def ollama_running(timeout=1.5):
         return False
 
 
-def ensure_serve(wait=6):
+def ensure_serve(wait=20):
     """Start `ollama serve` in the background if the API is down."""
     if ollama_running():
         return True
-    exe = shutil.which("ollama")
+    exe = installer.find_ollama()
     if not exe:
         return False
     try:
@@ -116,13 +117,16 @@ def installed_tags():
     return tags
 
 
-def state_payload(lang=DEFAULT_LANG):
+def state_payload(lang=DEFAULT_LANG, refresh=False):
     lang = normalize_lang(lang)
-    hw = hardware()
+    hw = hardware(refresh=refresh)
     installed = installed_tags()
+    catalog_version, catalog, catalog_source = updates.current_catalog()
     rec_tags = {m.tag for use in ("chinese", "code", "reasoning",
                                    "general", "vision")
-                for m, _ in recommend(hw, use, limit=3)}
+                for m, _ in recommend(hw, use, limit=3, catalog=catalog)}
+    best = recommend(hw, "general", limit=1, catalog=catalog)
+    best_tag = best[0][0].tag if best else ""
     models = [{
         "name": m.name, "tag": m.tag, "platform": m.platform,
         "params_b": m.params_b, "size_gb": m.size_gb,
@@ -131,12 +135,17 @@ def state_payload(lang=DEFAULT_LANG):
         "tier": tier(m, hw),
         "installed": m.tag in installed,
         "recommended": m.tag in rec_tags,
-    } for m in CATALOG]
+    } for m in catalog]
     gpu = UI[lang].get("hardware") and hw.gpu  # keep raw GPU name
     return {
         "lang": lang,
         "hardware": {"os": hw.os_name, "cpu": hw.cpu, "cores": hw.cpu_cores,
-                     "ram_gb": hw.ram_gb, "gpu": gpu, "vram_gb": hw.vram_gb},
+                     "ram_gb": hw.ram_gb, "gpu": gpu, "vram_gb": hw.vram_gb,
+                     "disk_free_gb": hw.disk_free_gb, "model": hw.model,
+                     "detected": hw.detected},
+        "version": __version__, "best_tag": best_tag,
+        "catalog": {"version": catalog_version, "source": catalog_source,
+                    "count": len(catalog)},
         "ollama": installer.ollama_installed(),
         "ollama_running": ollama_running(),
         "installed": installed,
@@ -156,39 +165,59 @@ def _set_job(job, **kw):
 def _deploy_worker(job, tag, lang):
     u = UI[normalize_lang(lang)]
     try:
+        _, catalog, _ = updates.current_catalog()
+        model = next((m for m in catalog if m.tag == tag), None)
+        hw = hardware()
+        if model and hw.disk_free_gb and \
+                hw.disk_free_gb < model.size_gb * 1.15:
+            _set_job(job, status="error",
+                     message=u["disk_low"].replace("{need}", str(model.size_gb))
+                     .replace("{free}", str(hw.disk_free_gb)))
+            return
         if not installer.ollama_installed():
             _set_job(job, message=u["installing"], progress=2)
-            desc, cmd = installer.install_command(lang)
-            if cmd is None:
-                _set_job(job, status="error", message=desc)
-                return
-            proc = subprocess.run(cmd, capture_output=True, text=True)
-            if proc.returncode != 0 or not installer.ollama_installed():
-                _set_job(job, status="error",
-                         message=(proc.stderr or desc)[-300:])
+            ok, message = installer.install_ollama(
+                lang, progress=lambda pct: _set_job(
+                    job, progress=max(2, pct // 4)))
+            if not ok:
+                _set_job(job, status="error", message=message or u["failed"])
                 return
         if tag in installed_tags():
+            ensure_serve()
             _set_job(job, status="done", progress=100, message=u["done"])
             return
+        if not ensure_serve():
+            _set_job(job, status="error", message=u["serve_failed"])
+            return
         _set_job(job, message=u["pulling"], progress=5)
-        exe = shutil.which("ollama") or "ollama"
-        proc = subprocess.Popen([exe, "pull", tag],
-                                stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, text=True)
-        tail = ""
-        for line in proc.stdout:
-            tail = (tail + line)[-500:]
-            m = re.search(r"(\d{1,3})%", line)
-            if m:
-                _set_job(job, progress=max(5, min(99, int(m.group(1)))),
+        exe = installer.find_ollama() or "ollama"
+        kwargs = {"stdout": subprocess.PIPE, "stderr": subprocess.STDOUT,
+                  "stdin": subprocess.DEVNULL}
+        if os.name == "nt":
+            kwargs["creationflags"] = getattr(
+                subprocess, "CREATE_NO_WINDOW", 0)
+        proc = subprocess.Popen([exe, "pull", tag], **kwargs)
+        _set_job(job, _proc=proc)
+        tail, buf = "", ""
+        while True:
+            chunk = proc.stdout.read(4096)
+            if not chunk:
+                break
+            buf += chunk.decode("utf-8", errors="replace")
+            tail = (tail + buf)[-800:]
+            for pct in re.findall(r"(\d{1,3})%", buf):
+                _set_job(job, progress=max(5, min(99, int(pct))),
                          message=u["pulling"])
+            buf = buf[-200:]
         proc.wait()
+        if job.get("status") == "cancelled":
+            return
         if proc.returncode == 0:
             ensure_serve()
             _set_job(job, status="done", progress=100, message=u["done"])
         else:
-            _set_job(job, status="error", message=tail.strip()[-300:]
-                     or u["failed"])
+            _set_job(job, status="error",
+                     message=tail.strip()[-300:] or u["failed"])
     except Exception as exc:  # never crash the window
         _set_job(job, status="error", message=str(exc))
 
@@ -199,13 +228,33 @@ def start_deploy(tag, lang=DEFAULT_LANG):
     with _jobs_lock:
         for job in _jobs.values():
             if job["status"] == "running":
-                return job
+                if job["tag"] == tag:
+                    return job
+                raise RuntimeError("busy")
         job = {"id": uuid.uuid4().hex, "tag": tag, "status": "running",
                "progress": 0, "message": ""}
         _jobs[job["id"]] = job
     threading.Thread(target=_deploy_worker, args=(job, tag, lang),
                      daemon=True).start()
     return job
+
+
+def cancel_deploy(job_id):
+    job = _jobs.get(job_id)
+    if not job or job["status"] != "running":
+        return False
+    _set_job(job, status="cancelled", message="")
+    proc = job.get("_proc")
+    if proc is not None:
+        try:
+            proc.terminate()
+        except Exception:
+            pass
+    return True
+
+
+def public_job(job):
+    return {k: v for k, v in job.items() if not k.startswith("_")}
 
 
 def chat(tag, message):
@@ -229,7 +278,7 @@ def chat(tag, message):
 def remove_model(tag):
     if not valid_tag(tag):
         raise ValueError("bad model tag")
-    exe = shutil.which("ollama")
+    exe = installer.find_ollama()
     if not exe:
         raise RuntimeError("Ollama is not installed")
     proc = subprocess.run([exe, "rm", tag], capture_output=True, text=True)
@@ -267,12 +316,13 @@ def make_server(port=0, lang=DEFAULT_LANG):
                 return self._send(html, "text/html; charset=utf-8")
             if parsed.path == "/api/state":
                 lang_q = (qs.get("lang") or [DEFAULT_LANG])[0]
-                return self._send(state_payload(lang_q))
+                refresh = (qs.get("refresh") or ["0"])[0] == "1"
+                return self._send(state_payload(lang_q, refresh=refresh))
             if parsed.path == "/api/job":
                 job = _jobs.get((qs.get("id") or [""])[0])
                 if job is None:
                     return self._send({"error": "no such job"}, status=404)
-                return self._send(job)
+                return self._send(public_job(job))
             return self._send({"error": "not found"}, status=404)
 
         def do_POST(self):
@@ -287,7 +337,22 @@ def make_server(port=0, lang=DEFAULT_LANG):
                 if parsed.path == "/api/deploy":
                     job = start_deploy(data.get("tag"),
                                        data.get("lang", DEFAULT_LANG))
-                    return self._send(job)
+                    return self._send(public_job(job))
+                if parsed.path == "/api/cancel":
+                    return self._send({"ok": cancel_deploy(data.get("id"))})
+                if parsed.path == "/api/update-catalog":
+                    result = updates.update_catalog()
+                    return self._send(result)
+                if parsed.path == "/api/check-update":
+                    return self._send(updates.check_software_update())
+                if parsed.path == "/api/download-update":
+                    info = updates.check_software_update()
+                    if not info["asset"]:
+                        return self._send({"error": "no asset"}, status=400)
+                    path = updates.download_update(info["asset"])
+                    updates.open_path(os.path.dirname(path))
+                    return self._send({"ok": True, "path": path,
+                                       "latest": info["latest"]})
                 if parsed.path == "/api/chat":
                     return self._send({"reply": chat(data.get("tag"),
                                                      data.get("message"))})
@@ -382,6 +447,7 @@ def self_test():
     """Headless smoke test: page renders, state API answers; no GUI."""
     html = render_html()
     for token in ("nav_discover", "confirmDeploy", "/api/deploy", "/api/chat",
+                  "/api/update-catalog", "/api/check-update", "redetect",
                   "prefers-color-scheme", "tier-fast"):
         assert token in html, token
     srv = make_server()

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "local-llm-helper"
-version = "0.2.0"
+version = "0.4.0"
 description = "一键部署本地大模型：检测硬件、按配置推荐各大平台开源模型、自动安装 Ollama 并下载聊天"
 requires-python = ">=3.9"
 license = { text = "MIT" }

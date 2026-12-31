@@ -3,7 +3,7 @@ import argparse
 import subprocess
 import sys
 
-from . import installer
+from . import installer, updates
 from .catalog import CATALOG, USE_CASES
 from .hardware import Hardware, detect
 from .i18n import DEFAULT_LANG, detect_lang, model_note, normalize_lang, t, tier_label, use_case_label
@@ -19,6 +19,8 @@ def show_hardware(hw: Hardware, lang: str = DEFAULT_LANG):
     print(t("hw_memory", lang, ram=hw.ram_gb, gpu=gpu)
           + (t("hw_vram", lang, vram=hw.vram_gb) if hw.vram_gb else "")
           + (t("hw_unified", lang) if hw.apple_silicon else ""))
+    if hw.disk_free_gb:
+        print(f"disk free: {hw.disk_free_gb} GB")
 
 
 def show_recommend(hw: Hardware, use_case: str, lang: str = DEFAULT_LANG):
@@ -36,13 +38,13 @@ def ensure_ollama(yes: bool, lang: str = DEFAULT_LANG) -> bool:
         return True
     desc, cmd = installer.install_command(lang)
     print(t("ollama_missing", lang, desc=desc))
-    if cmd is None:
-        return False
-    print(t("command_label", lang, cmd=" ".join(cmd)))
     if not yes:
         print(t("need_yes_install", lang))
         return False
-    return subprocess.call(cmd) == 0 and installer.ollama_installed()
+    ok, message = installer.install_ollama(lang)
+    if not ok and message:
+        print(message)
+    return ok
 
 
 def deploy(tag: str, yes: bool, do_chat: bool = True, lang: str = DEFAULT_LANG) -> int:
@@ -134,6 +136,7 @@ def main(argv=None) -> int:
     p.add_argument("--lang", metavar="LANG", default=None, help=t("help_lang", lang))
     sub = p.add_subparsers(dest="cmd", parser_class=lambda **kw: _make_parser(lang, **kw))
     sub.add_parser("detect", help=t("help_detect", lang))
+    sub.add_parser("update", help="online update: model list + software check")
     r = sub.add_parser("recommend", help=t("help_recommend", lang))
     r.add_argument("--use", choices=list(USE_CASES), default="general", help=t("help_use", lang))
     r.add_argument("--ram", type=float, help=t("help_ram", lang))
@@ -147,6 +150,14 @@ def main(argv=None) -> int:
 
     if args.cmd is None:
         return wizard(lang)
+    if args.cmd == "update":
+        result = updates.check_all()
+        cat, soft = result["catalog"], result["software"]
+        print(f"catalog {cat['version']} ({cat['count']} models) "
+              f"{'ok' if cat['ok'] else cat.get('error', '')}")
+        print(f"software {soft['current']} -> {soft['latest'] or '?'}"
+              f"{' (update available: ' + soft['url'] + ')' if soft['update'] else ''}")
+        return 0
     if args.cmd == "detect":
         show_hardware(detect(), lang)
         return 0

@@ -53,7 +53,7 @@ class TestApi(unittest.TestCase):
         job = {"id": "x", "tag": "qwen2.5:7b", "status": "running",
                "progress": 0, "message": ""}
         fake = unittest.mock.Mock()
-        fake.stdout = iter(["pulling 42%\n", "success\n"])
+        fake.stdout.read.side_effect = [b"pulling 42%\r", b"success\n", b""]
         fake.wait.return_value = 0
         fake.returncode = 0
         with unittest.mock.patch.object(webui.installer, "ollama_installed",
@@ -67,6 +67,32 @@ class TestApi(unittest.TestCase):
             webui._deploy_worker(job, "qwen2.5:7b", "zh-CN")
         self.assertEqual(job["status"], "done")
         self.assertEqual(job["progress"], 100)
+
+    def test_deploy_disk_low_blocked(self):
+        job = {"id": "y", "tag": "qwen2.5:32b", "status": "running",
+               "progress": 0, "message": ""}
+        hw = unittest.mock.Mock(disk_free_gb=1.0)
+        with unittest.mock.patch.object(webui, "hardware", return_value=hw):
+            webui._deploy_worker(job, "qwen2.5:32b", "zh-CN")
+        self.assertEqual(job["status"], "error")
+        self.assertIn("磁盘", job["message"])
+
+    def test_deploy_busy_other_tag(self):
+        webui._jobs["busy1"] = {"id": "busy1", "tag": "a:1b",
+                                "status": "running", "progress": 0,
+                                "message": ""}
+        try:
+            with self.assertRaises(RuntimeError):
+                webui.start_deploy("qwen2.5:7b")
+        finally:
+            webui._jobs.pop("busy1", None)
+
+    def test_state_has_update_fields(self):
+        data = webui.state_payload("zh-CN")
+        self.assertIn("disk_free_gb", data["hardware"])
+        self.assertIn("detected", data["hardware"])
+        self.assertTrue(data["best_tag"])
+        self.assertIn("version", data["catalog"])
 
     def test_chat_mocked(self):
         resp = unittest.mock.Mock()

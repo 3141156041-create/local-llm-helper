@@ -14,10 +14,10 @@ def tier(model, hw: Hardware) -> str:
     return "no"
 
 
-def recommend(hw: Hardware, use_case: str = "general", limit: int = 8):
+def recommend(hw: Hardware, use_case: str = "general", limit: int = 8, catalog=None):
     """返回 [(model, tier)]，按用途匹配+档位+参数量排序，只含能跑的。"""
     scored = []
-    for m in CATALOG:
+    for m in (CATALOG if catalog is None else catalog):
         t = tier(m, hw)
         if t == "no":
             continue

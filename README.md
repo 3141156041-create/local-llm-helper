@@ -1,4 +1,4 @@
-> 🖥️ **简约窗口版**：下载 Releases 的 `local-llm-helper-windows.exe` 双击打开简约窗口——侧边栏选「发现/已部署/聊天」，点「获取」一键部署 Ollama 模型（自动装 Ollama、下载进度、部署完直接聊天），10 大语言。带参数运行仍是原命令行，`--tk` 为旧窗口。
+> 🖥️ **简约窗口版**：下载 Releases 的 `local-llm-helper-windows.exe` 双击打开简约窗口——侧边栏选「发现/已部署/聊天」，打开即自动检测硬件并推荐最适合的模型，点「一键部署这个模型」自动装 Ollama、下载、直接聊天；模型列表和软件本身都能在线更新（侧边栏按钮，打开时自动检查），10 大语言。带参数运行仍是原命令行，`--tk` 为旧窗口。
 
 ![窗口](screenshots/window-discover.png)
 
@@ -27,7 +27,8 @@
    - OpenAI gpt-oss 20B / 120B
    - Mistral、智谱 GLM、零一万物 Yi
 3. **按硬件推荐**：每个模型标明 ⚡全速（全显存）/ 🐢能跑（内存卸载）/ ❌跑不动，并按用途（中文/代码/推理/通用/看图）排序
-4. **一键部署**：自动安装 [Ollama](https://ollama.com)（Windows 用 winget、macOS 用 Homebrew、Linux 用官方脚本），下载所选模型，部署完直接进入聊天；附 Open WebUI 网页界面命令
+4. **一键部署**：自动安装 [Ollama](https://ollama.com)（Windows winget 静默安装、失败自动下载官方安装包；macOS Homebrew 或官方压缩包；Linux 官方脚本），部署前查磁盘空间，下载进度实时显示、可取消，部署完直接聊天
+5. **在线更新**：模型列表从仓库 `catalog.json` 在线拉取（新模型不用重装软件），软件本身查 GitHub Releases 新版并一键下载；命令行 `local-llm-helper update`
 
 ## 快速开始
 

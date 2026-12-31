@@ -23,3 +23,8 @@ local-llm-helper --lang en deploy qwen2.5:14b --yes
 `--lang` goes before the subcommand; codes: `zh-CN`/`en`/`ja`/`ko`/`es`/`fr`/`de`/`pt`/`ru`/`ar`. Without `--lang`, the language comes from `LOCAL_LLM_HELPER_LANG`/`LANG`/`LC_ALL`, defaulting to Chinese. Nothing is installed or downloaded without your confirmation (`y` in the wizard, or `--yes`).
 
 Full documentation (model catalog, buying guide, roadmap) is in the [Chinese README](README.md).
+
+
+## Online updates
+
+The model list updates online from `catalog.json` in this repo (no reinstall for new models), and the app checks GitHub Releases for new versions with one-click download. CLI: `local-llm-helper update`. Hardware is auto-detected on open (CPU/RAM/GPU/VRAM/disk) with a re-detect button and a one-click deploy button for the best-fit model.

@@ -60,3 +60,45 @@ USE_CASES = {
 
 # 按语言取用途名（USE_CASES 原常量保留兼容，中文默认）
 from .i18n import use_case_label  # noqa: E402,F401
+
+
+# ---- online catalog update: catalog.json in the repo is the source ----
+CATALOG_URL = ("https://raw.githubusercontent.com/3141156041-create/"
+               "local-llm-helper/main/catalog.json")
+CATALOG_VERSION = "2026-12-31"
+
+
+def model_to_dict(m):
+    return {"name": m.name, "tag": m.tag, "platform": m.platform,
+            "params_b": m.params_b, "size_gb": m.size_gb,
+            "min_ram_gb": m.min_ram_gb, "min_vram_gb": m.min_vram_gb,
+            "strengths": list(m.strengths), "note": m.note}
+
+
+def model_from_dict(d):
+    """Validate one remote catalog entry; raise ValueError if malformed."""
+    import re
+    tag = str(d["tag"])
+    if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._\-/]*(:[A-Za-z0-9._\-]+)?$",
+                    tag) or ".." in tag:
+        raise ValueError(f"bad tag {tag!r}")
+    strengths = tuple(s for s in d.get("strengths", [])
+                      if s in ("chinese", "code", "reasoning", "general",
+                                "vision")) or ("general",)
+    return Model(name=str(d["name"])[:80], tag=tag,
+                 platform=str(d.get("platform", ""))[:40],
+                 params_b=float(d["params_b"]), size_gb=float(d["size_gb"]),
+                 min_ram_gb=float(d["min_ram_gb"]),
+                 min_vram_gb=float(d["min_vram_gb"]),
+                 strengths=strengths, note=str(d.get("note", ""))[:200])
+
+
+def parse_catalog(data):
+    """{version, models:[...]} -> (version, [Model]); strict validation."""
+    models = [model_from_dict(d) for d in data["models"]]
+    if len(models) < 5:
+        raise ValueError("catalog too small")
+    tags = [m.tag for m in models]
+    if len(set(tags)) != len(tags):
+        raise ValueError("duplicate tags")
+    return str(data.get("version", "")), models
