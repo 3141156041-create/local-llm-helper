@@ -1,5 +1,7 @@
+> 🖥️ **Clean window**: download `local-llm-helper-windows.exe` from Releases and double-click — sidebar Discover / Installed / Chat, click Get to deploy an Ollama model in one click (auto-installs Ollama, progress shown, chat right after), 10 languages. Args still run the CLI; `--tk` is the legacy window.
 
-> 🖥️ **图形窗口版**：下载 Releases 的 `local-llm-helper-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
+![Window](screenshots/window-discover.png)
+
 🌐 [简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
 
 # local-llm-helper · One-click local LLM deployment
