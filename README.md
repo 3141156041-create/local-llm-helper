@@ -1,0 +1,65 @@
+🌐 [简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
+
+# local-llm-helper · 一键部署本地大模型
+
+不知道自己的电脑能跑哪个大模型？这个工具帮你**检测硬件 → 推荐能跑的模型 → 一键安装下载 → 直接聊天**，全程中文向导，零依赖纯 Python。
+
+## 它能做什么
+
+1. **检测硬件**：内存、显存（NVIDIA / 苹果统一内存）、CPU，Windows / macOS / Linux 通用
+2. **模型库**：各大平台开源模型一网打尽
+   - 阿里通义 Qwen2.5 / Qwen3 / Qwen-Coder（中文写作首选）
+   - 深度求索 DeepSeek-R1 蒸馏版（推理）
+   - Meta Llama 3.1 / 3.2 / 3.3
+   - Google Gemma 3（带看图）
+   - 微软 Phi-4（小参数高推理）
+   - OpenAI gpt-oss 20B / 120B
+   - Mistral、智谱 GLM、零一万物 Yi
+3. **按硬件推荐**：每个模型标明 ⚡全速（全显存）/ 🐢能跑（内存卸载）/ ❌跑不动，并按用途（中文/代码/推理/通用/看图）排序
+4. **一键部署**：自动安装 [Ollama](https://ollama.com)（Windows 用 winget、macOS 用 Homebrew、Linux 用官方脚本），下载所选模型，部署完直接进入聊天；附 Open WebUI 网页界面命令
+
+## 快速开始
+
+```bash
+git clone https://github.com/3141156041-create/local-llm-helper
+cd local-llm-helper
+python -m local_llm_helper.cli        # 交互式向导（需先 pip install -e . 或设 PYTHONPATH=src）
+```
+
+或安装后：
+
+```bash
+pip install -e .
+local-llm-helper                      # 向导：选用途 → 选模型 → 一键部署
+local-llm-helper detect               # 只看硬件
+local-llm-helper recommend --use chinese   # 中文用途推荐
+local-llm-helper list                 # 全部模型库及本机适配档位
+local-llm-helper deploy qwen2.5:14b --yes  # 一键部署指定模型
+```
+
+> 所有安装/下载动作都要你确认（向导里选 y，或命令行加 `--yes`），不会偷偷装东西。
+
+界面支持 10 大语言：`local-llm-helper --lang en recommend`（`--lang` 放在子命令前；代码：`zh-CN`/`en`/`ja`/`ko`/`es`/`fr`/`de`/`pt`/`ru`/`ar`）。不加 `--lang` 时按环境变量 `LOCAL_LLM_HELPER_LANG`/`LANG`/`LC_ALL` 检测，都没有则默认中文。
+
+## 选型参考
+
+| 你的电脑 | 推荐 |
+|---|---|
+| 8GB 内存 / 核显 | Llama 3.2 3B、Phi-4-mini、Gemma 3 4B |
+| 16GB 内存 + 8GB 显存 | Qwen2.5 7B/14B、DeepSeek-R1 14B |
+| 32-40GB 内存 + 8GB 显存 | Qwen2.5 14B/32B、gpt-oss 20B、Phi-4 14B |
+| 苹果 M 芯片 24GB+ | Qwen3 14B、Gemma 3 12B（统一内存全速） |
+| 64GB+ 内存 | Llama 3.3 70B、DeepSeek-R1 32B |
+
+本地模型不耗任何云端额度，只吃电；数据不出本机。
+
+## 路线图
+
+- [ ] 图形界面向导
+- [ ] 模型下载进度与断点续传提示
+- [ ] 一键配 Open WebUI / 局域网共享
+- [ ] 量化档位选择（Q4/Q5/Q8）
+
+## 许可
+
+MIT。模型本身遵循各自开源协议（Qwen/DeepSeek/Llama/Gemma 等），商用前请查对应协议。
