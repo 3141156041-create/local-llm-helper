@@ -6,6 +6,23 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 
+# 代码保护：发布包内有加密载荷时先校验签名再解密加载（篡改拒绝启动）；
+# 源码运行无载荷则跳过，走 src/ 正常导入。
+try:
+    import protected_loader as _protected_loader
+    _protected_loader.install()
+except ModuleNotFoundError:
+    pass
+except Exception as _protected_exc:
+    try:
+        with open(os.path.join(os.path.dirname(
+                os.path.abspath(sys.argv[0])), "local-llm-helper.log"),
+                "a", encoding="utf-8") as _f:
+            _f.write("protected payload rejected: %s\n" % _protected_exc)
+    except Exception:
+        pass
+    raise SystemExit(1)
+
 
 def _attach_console():
     """Windows 无黑框 exe 带参数运行时，临时打开控制台显示命令行输出。"""
