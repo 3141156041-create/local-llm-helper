@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-078f4c32-14504308
 """按硬件给模型分档推荐：全速 / 能跑 / 跑不动。"""
 from .catalog import CATALOG
 from .hardware import Hardware

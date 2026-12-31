@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-078f4c32-14504308
 """Clean minimal desktop window: one-click Ollama model deployment.
 
 Zero dependencies. Serves the single-file page on 127.0.0.1 and opens it

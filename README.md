@@ -75,3 +75,10 @@ local-llm-helper deploy qwen2.5:14b --yes  # 一键部署指定模型
 ## 许可
 
 MIT。模型本身遵循各自开源协议（Qwen/DeepSeek/Llama/Gemma 等），商用前请查对应协议。
+
+## Copyright & License
+
+Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create). Licensed under the MIT License (see
+`LICENSE`); copyright notice and watermark (`MUSE-WM-078f4c32-14504308`) must be retained.
+Name/icon are not licensed under MIT. See `NOTICE.md`; verify integrity
+with `python pack_entry.py --verify-integrity`.

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-078f4c32-14504308
 """一键安装 Ollama + 拉取模型。所有执行动作需用户确认后调用。
 
 修「一键部署不能用」：

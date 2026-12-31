@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-078f4c32-14504308
 """10 大语言支持：语言识别、翻译表、模型 note 翻译。
 
 默认语言保持 zh-CN（与原有中文向导一致）。选择顺序：

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-078f4c32-14504308
 """向导 CLI：无参数进入交互式一键部署。支持 10 大语言（--lang，默认 zh-CN）。"""
 import argparse
 import subprocess

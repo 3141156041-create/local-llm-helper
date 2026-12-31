@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-078f4c32-14504308
 """各大平台开源模型库（Ollama 官方库 tag，Q4 量化体积为约数）。"""
 from dataclasses import dataclass
 

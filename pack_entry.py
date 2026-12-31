@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-078f4c32-14504308
 """打包入口：双击（无参数）打开图形窗口；带参数走原命令行。"""
 import os
 import sys
@@ -26,6 +28,19 @@ def _attach_console():
 
 def main():
     args = sys.argv[1:]
+    if args and args[0] in ("--about", "--verify-integrity"):
+        _attach_console()
+        from local_llm_helper.provenance import about_text, verify_manifest
+        print(about_text())
+        if args[0] == "--verify-integrity":
+            import os as _os
+            _root = _os.path.dirname(_os.path.abspath(__file__))
+            _ok, _problems = verify_manifest(_root)
+            print("Integrity:", "OK" if _ok else "FAILED")
+            for _p in _problems:
+                print(" -", _p)
+            return 0 if _ok else 1
+        return 0
     if args == ["--self-test"]:
         from local_llm_helper.webui import self_test
         return self_test()
