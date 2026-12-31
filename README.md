@@ -2,6 +2,13 @@
 
 # local-llm-helper · 一键部署本地大模型
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 下载 `local-llm-helper-windows.exe`（Windows）/ `local-llm-helper-macos` / `local-llm-helper-linux`，双击即用，无需 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，macOS 双击 `start-mac.command`，Linux 运行 `./start-linux.sh`。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+
+
 不知道自己的电脑能跑哪个大模型？这个工具帮你**检测硬件 → 推荐能跑的模型 → 一键安装下载 → 直接聊天**，全程中文向导，零依赖纯 Python。
 
 ## 它能做什么
