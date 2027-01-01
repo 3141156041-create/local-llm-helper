@@ -888,3 +888,33 @@ MODEL_NOTES = {
         "yi:9b": "سياق صيني طويل",
     },
 }
+
+# 应用名随语言切换：与 LANGS 同序。
+APP_NAMES = (
+    "本地大模型助手",
+    "Local LLM Helper",
+    "ローカルLLMアシスタント",
+    "로컬 LLM 도우미",
+    "Asistente de LLM local",
+    "Assistant LLM local",
+    "Lokaler LLM-Assistent",
+    "Assistente de LLM local",
+    "Помощник локальной LLM",
+    "مساعد النموذج المحلي",
+)
+
+
+def app_name(lang=None):
+    """按语言返回应用名；未知/空语言回退中文名，不抛错。"""
+    if lang:
+        key = str(lang).strip().lower().replace("_", "-")
+        for index, code in enumerate(LANGS):
+            if key == code.lower():
+                return APP_NAMES[index]
+        base = key.split("-")[0]
+        if base == "zh":
+            return APP_NAMES[0]
+        for index, code in enumerate(LANGS):
+            if base == code.lower().split("-")[0]:
+                return APP_NAMES[index]
+    return APP_NAMES[0]

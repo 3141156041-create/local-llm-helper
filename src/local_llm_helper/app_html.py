@@ -21,7 +21,7 @@ _KEYS = [
     "privacy", "thinking", "chat_first", "lang", "details",
 ]
 _ROWS = {
-    "zh-CN": ["本地大模型", "检测硬件 · 推荐能跑的模型 · 一键部署 · 直接聊天",
+    "zh-CN": ["本地大模型助手", "检测硬件 · 推荐能跑的模型 · 一键部署 · 直接聊天",
               "发现", "已部署", "聊天", "搜索模型…", "全部", "中文", "代码",
               "推理", "通用", "看图", "全速", "能跑", "跑不动", "获取", "已部署",
               "部署中", "返回", "体积", "参数", "出品", "模型标识",
@@ -35,7 +35,7 @@ _ROWS = {
               "刷新", "为你推荐", "全部模型",
               "全部在本机运行，不上传任何数据", "思考中…",
               "先部署一个模型才能聊天", "语言", "详情"],
-    "en": ["Local LLM", "Detect hardware · models that fit · one-click deploy · chat",
+    "en": ["Local LLM Helper", "Detect hardware · models that fit · one-click deploy · chat",
            "Discover", "Installed", "Chat", "Search models…", "All", "Chinese",
            "Code", "Reasoning", "General", "Vision", "Full speed", "Runnable",
            "Too big", "Get", "Installed", "Deploying", "Back", "Size", "Params",
@@ -51,7 +51,7 @@ _ROWS = {
            "Refresh", "Recommended for you", "All models",
            "Runs fully on this computer; nothing is uploaded", "Thinking…",
            "Deploy a model first to chat", "Language", "Details"],
-    "ja": ["ローカルLLM", "ハード検出 · 合うモデル · ワンクリック導入 · チャット",
+    "ja": ["ローカルLLMアシスタント", "ハード検出 · 合うモデル · ワンクリック導入 · チャット",
            "発見", "導入済み", "チャット", "モデル検索…", "すべて", "中国語",
            "コード", "推論", "汎用", "画像", "フル速度", "動作可", "大きすぎ",
            "入手", "導入済み", "導入中", "戻る", "サイズ", "パラメータ", "提供",
@@ -65,7 +65,7 @@ _ROWS = {
            "モデル選択", "削除", "このモデルを削除しますか？",
            "更新", "おすすめ", "全モデル", "すべてローカル実行、アップロードなし",
            "考え中…", "まずモデルを導入してください", "言語", "詳細"],
-    "ko": ["로컬 LLM", "하드웨어 감지 · 맞는 모델 · 원클릭 배포 · 채팅",
+    "ko": ["로컬 LLM 도우미", "하드웨어 감지 · 맞는 모델 · 원클릭 배포 · 채팅",
            "탐색", "설치됨", "채팅", "모델 검색…", "전체", "중국어", "코드",
            "추론", "일반", "비전", "풀속도", "실행 가능", "너무 큼", "받기",
            "설치됨", "배포 중", "뒤로", "크기", "파라미터", "제공", "모델 태그",
@@ -78,7 +78,7 @@ _ROWS = {
            "이 모델을 삭제할까요?", "새로고침", "추천", "전체 모델",
            "전부 이 PC에서 실행, 업로드 없음", "생각 중…",
            "먼저 모델을 배포하세요", "언어", "상세"],
-    "es": ["LLM local", "Detecta hardware · modelos compatibles · un clic · chat",
+    "es": ["Asistente de LLM local", "Detecta hardware · modelos compatibles · un clic · chat",
            "Descubrir", "Instalados", "Chat", "Buscar modelos…", "Todo", "Chino",
            "Código", "Razonamiento", "General", "Visión", "Velocidad total",
            "Funciona", "Demasiado grande", "Obtener", "Instalado", "Instalando",
@@ -93,7 +93,7 @@ _ROWS = {
            "Actualizar", "Recomendados", "Todos los modelos",
            "Todo corre en este equipo; nada se sube", "Pensando…",
            "Instala primero un modelo", "Idioma", "Detalles"],
-    "fr": ["LLM local", "Matériel détecté · modèles adaptés · un clic · chat",
+    "fr": ["Assistant LLM local", "Matériel détecté · modèles adaptés · un clic · chat",
            "Découvrir", "Installés", "Chat", "Rechercher…", "Tout", "Chinois",
            "Code", "Raisonnement", "Général", "Vision", "Pleine vitesse",
            "Fonctionne", "Trop grand", "Obtenir", "Installé", "Installation",
@@ -108,7 +108,7 @@ _ROWS = {
            "Actualiser", "Recommandés", "Tous les modèles",
            "Tout tourne sur cet ordinateur ; rien n'est envoyé", "Réflexion…",
            "Installez d'abord un modèle", "Langue", "Détails"],
-    "de": ["Lokales LLM", "Hardware erkennen · passende Modelle · ein Klick · Chat",
+    "de": ["Lokaler LLM-Assistent", "Hardware erkennen · passende Modelle · ein Klick · Chat",
            "Entdecken", "Installiert", "Chat", "Modelle suchen…", "Alle",
            "Chinesisch", "Code", "Reasoning", "Allgemein", "Vision", "Volle Geschwindigkeit",
            "Läuft", "Zu groß", "Holen", "Installiert", "Installiert…", "Zurück",
@@ -124,7 +124,7 @@ _ROWS = {
            "Aktualisieren", "Empfohlen", "Alle Modelle",
            "Läuft komplett auf diesem Rechner; nichts wird hochgeladen",
            "Denkt nach…", "Zuerst ein Modell installieren", "Sprache", "Details"],
-    "pt": ["LLM local", "Detecta hardware · modelos compatíveis · um clique · chat",
+    "pt": ["Assistente de LLM local", "Detecta hardware · modelos compatíveis · um clique · chat",
            "Descobrir", "Instalados", "Chat", "Buscar modelos…", "Tudo", "Chinês",
            "Código", "Raciocínio", "Geral", "Visão", "Velocidade total",
            "Funciona", "Grande demais", "Obter", "Instalado", "Instalando",
@@ -140,7 +140,7 @@ _ROWS = {
            "Atualizar", "Recomendados", "Todos os modelos",
            "Tudo roda neste computador; nada é enviado", "Pensando…",
            "Instale um modelo primeiro", "Idioma", "Detalhes"],
-    "ru": ["Локальная LLM", "Железо · подходящие модели · один клик · чат",
+    "ru": ["Помощник локальной LLM", "Железо · подходящие модели · один клик · чат",
            "Обзор", "Установлено", "Чат", "Поиск моделей…", "Все", "Китайский",
            "Код", "Рассуждения", "Общий", "Зрение", "Полная скорость", "Работает",
            "Слишком большая", "Получить", "Установлено", "Установка", "Назад",
@@ -156,7 +156,7 @@ _ROWS = {
            "Удалить эту модель?", "Обновить", "Рекомендуем", "Все модели",
            "Всё работает на этом компьютере; ничего не загружается",
            "Думает…", "Сначала установите модель", "Язык", "Подробнее"],
-    "ar": ["نموذج محلي", "كشف العتاد · نماذج مناسبة · نقرة واحدة · محادثة",
+    "ar": ["مساعد النموذج المحلي", "كشف العتاد · نماذج مناسبة · نقرة واحدة · محادثة",
            "اكتشاف", "المثبّتة", "محادثة", "ابحث عن نموذج…", "الكل", "الصينية",
            "برمجة", "استدلال", "عام", "رؤية", "سرعة كاملة", "يعمل", "كبير جدًا",
            "احصل", "مثبّت", "جارٍ التثبيت", "رجوع", "الحجم", "المعاملات", "من",
@@ -265,7 +265,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local LLM</title>
+<title>本地大模型助手</title>
 <link rel="icon" href="data:image/svg+xml,__ICON_URI__">
 <style>
 :root{--bg:#fff;--side:#f5f5f7;--text:#1d1d1f;--sub:#86868b;--line:#e8e8ed;
@@ -454,7 +454,7 @@ function renderSide(){
   const u = ui();
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  $("#btitle").textContent = u.title; $("#bsub").textContent = u.sub;
+  document.title = u.title; $("#btitle").textContent = u.title; $("#bsub").textContent = u.sub;
   $("#nav").innerHTML = [["discover","◎"],["installed","↓"],["chat","✎"]]
     .map(([k,ic])=>`<button class="nav ${view.kind===k?"on":""}" data-nav="${k}">
       <span>${ic}</span>${esc(u["nav_"+k])}</button>`).join("");

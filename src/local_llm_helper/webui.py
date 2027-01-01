@@ -32,7 +32,7 @@ from .recommend import recommend, tier
 
 CATALOG = updates.current_catalog()[1]
 
-TITLE = "Local LLM"
+TITLE = "本地大模型助手"
 OLLAMA_API = "http://127.0.0.1:11434"
 _TAG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._\-/]*(:[A-Za-z0-9._\-]+)?$")
 _ICON_SVG = (
@@ -395,7 +395,10 @@ def _browser_candidates():
                   "chromium", "chromium-browser", "brave-browser"]
     found = []
     for n in names:
-        path = n if os.path.isfile(n) else shutil.which(n)
+        try:
+            path = n if os.path.isfile(n) else shutil.which(n)
+        except Exception:
+            path = None
         if path and path not in found:
             found.append(path)
     return found
@@ -430,14 +433,22 @@ def main(argv=None):
             return 0
         except ImportError:
             pass
+        started = time.time()
+        srv.last_ping = started
         proc = _open_app_window(url)
         if proc is None:
             webbrowser.open(url)
+        # 不以浏览器子进程退出判关窗：profile 已被占用/二次启动时
+        # Edge/Chrome 新进程会立刻交接退出，旧逻辑会随即关服务，
+        # 窗口打开即失效。只看页面 ping；首次 ping 前给足冷启动时间。
+        seen_ping = False
         while True:
             time.sleep(1)
-            if proc is not None and proc.poll() is not None:
+            if srv.last_ping > started:
+                seen_ping = True
+            if seen_ping and time.time() - srv.last_ping > 25:
                 break
-            if time.time() - srv.last_ping > 20:
+            if not seen_ping and time.time() - started > 180:
                 break
         return 0
     finally:

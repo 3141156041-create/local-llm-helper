@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .cli import main as _cli_main
 
-TITLE = 'local-llm-helper · 本地大模型助手'
+TITLE = '本地大模型助手'
 SUBTITLE = '先检测硬件、看推荐，再填模型 tag 一键部署（会下载模型，体积见推荐结果）。'
 FIELDS = [{'key': 'use', 'label': '主要用途', 'kind': 'combo', 'choices': ['general', 'chinese', 'code', 'reasoning', 'vision'], 'default': 'chinese'}, {'key': 'ram', 'label': '内存 GB（可空）'}, {'key': 'vram', 'label': '显存 GB（可空）'}, {'key': 'tag', 'label': '要部署的模型 tag', 'hint': '如 qwen2.5:7b'}]
 ACTIONS = [('detect', '检测硬件', False), ('recommend', '⭐ 按配置推荐', False), ('list', '全部模型', False), ('deploy', '⬇️ 一键部署', True)]  # (id, 按钮文字, 是否需确认)
