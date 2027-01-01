@@ -4,7 +4,7 @@
 
 🌐 [简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
 
-# local-llm-helper · One-click local LLM deployment
+# Local LLM Helper
 
 Not sure which large model your computer can run? This tool detects your hardware, recommends models that fit, installs Ollama and downloads your pick in one go — then you chat. Zero dependencies, pure Python, UI in 10 languages.
 

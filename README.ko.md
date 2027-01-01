@@ -2,7 +2,7 @@
 > 🖥️ **图形窗口版**：下载 Releases 的 `local-llm-helper-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
 🌐 [简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
 
-# local-llm-helper · 로컬 대규모 언어 모델 원클릭 배포
+# 로컬 LLM 도우미
 
 내 컴퓨터에서 어떤 대규모 언어 모델이 돌아가는지 모르겠다면, 이 도구가 하드웨어를 감지해 실행 가능한 모델을 추천하고 Ollama 설치와 모델 다운로드까지 한 번에 처리합니다. 의존성 없는 순수 Python, UI 10개 언어 지원.
 
