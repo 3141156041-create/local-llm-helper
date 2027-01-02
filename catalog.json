@@ -1,5 +1,5 @@
 {
- "version": "2026-12-31",
+ "version": "2027-01-02",
  "models": [
   {
    "name": "Qwen2.5 7B",
@@ -14,7 +14,8 @@
     "general",
     "code"
    ],
-   "note": "中文写作/日常首选，8GB显存全速"
+   "note": "中文写作/日常首选，8GB显存全速",
+   "engine": "ollama"
   },
   {
    "name": "Qwen2.5 14B",
@@ -29,7 +30,8 @@
     "general",
     "code"
    ],
-   "note": "中文质量明显升级，16GB内存可跑"
+   "note": "中文质量明显升级，16GB内存可跑",
+   "engine": "ollama"
   },
   {
    "name": "Qwen2.5 32B",
@@ -44,7 +46,8 @@
     "code",
     "reasoning"
    ],
-   "note": "中文旗舰级，32GB+内存"
+   "note": "中文旗舰级，32GB+内存",
+   "engine": "ollama"
   },
   {
    "name": "Qwen2.5-Coder 7B",
@@ -57,7 +60,8 @@
    "strengths": [
     "code"
    ],
-   "note": "写代码专用小钢炮"
+   "note": "写代码专用小钢炮",
+   "engine": "ollama"
   },
   {
    "name": "Qwen2.5-Coder 14B",
@@ -70,7 +74,8 @@
    "strengths": [
     "code"
    ],
-   "note": "代码质量对标更大模型"
+   "note": "代码质量对标更大模型",
+   "engine": "ollama"
   },
   {
    "name": "Qwen3 8B",
@@ -85,7 +90,8 @@
     "reasoning",
     "general"
    ],
-   "note": "新一代，带思考模式"
+   "note": "新一代，带思考模式",
+   "engine": "ollama"
   },
   {
    "name": "Qwen3 14B",
@@ -100,7 +106,8 @@
     "reasoning",
     "code"
    ],
-   "note": "思考+中文均衡"
+   "note": "思考+中文均衡",
+   "engine": "ollama"
   },
   {
    "name": "DeepSeek-R1 蒸馏 7B",
@@ -114,7 +121,8 @@
     "reasoning",
     "chinese"
    ],
-   "note": "入门推理，数学逻辑好"
+   "note": "入门推理，数学逻辑好",
+   "engine": "ollama"
   },
   {
    "name": "DeepSeek-R1 蒸馏 14B",
@@ -128,7 +136,8 @@
     "reasoning",
     "chinese"
    ],
-   "note": "推理甜点档"
+   "note": "推理甜点档",
+   "engine": "ollama"
   },
   {
    "name": "DeepSeek-R1 蒸馏 32B",
@@ -142,7 +151,8 @@
     "reasoning",
     "code"
    ],
-   "note": "本地推理天花板之一"
+   "note": "本地推理天花板之一",
+   "engine": "ollama"
   },
   {
    "name": "Llama 3.2 3B",
@@ -155,7 +165,8 @@
    "strengths": [
     "general"
    ],
-   "note": "低配电脑/核显也能跑"
+   "note": "低配电脑/核显也能跑",
+   "engine": "ollama"
   },
   {
    "name": "Llama 3.1 8B",
@@ -169,7 +180,8 @@
     "general",
     "code"
    ],
-   "note": "英文生态最全"
+   "note": "英文生态最全",
+   "engine": "ollama"
   },
   {
    "name": "Llama 3.3 70B",
@@ -184,7 +196,8 @@
     "reasoning",
     "code"
    ],
-   "note": "需64GB内存或双卡"
+   "note": "需64GB内存或双卡",
+   "engine": "ollama"
   },
   {
    "name": "Gemma 3 4B",
@@ -199,7 +212,8 @@
     "vision",
     "chinese"
    ],
-   "note": "带看图能力，小巧"
+   "note": "带看图能力，小巧",
+   "engine": "ollama"
   },
   {
    "name": "Gemma 3 12B",
@@ -214,7 +228,8 @@
     "vision",
     "chinese"
    ],
-   "note": "多模态均衡档"
+   "note": "多模态均衡档",
+   "engine": "ollama"
   },
   {
    "name": "Gemma 3 27B",
@@ -229,7 +244,8 @@
     "vision",
     "reasoning"
    ],
-   "note": "多模态旗舰"
+   "note": "多模态旗舰",
+   "engine": "ollama"
   },
   {
    "name": "Phi-4 14B",
@@ -243,7 +259,8 @@
     "reasoning",
     "code"
    ],
-   "note": "小参数高推理，数学强"
+   "note": "小参数高推理，数学强",
+   "engine": "ollama"
   },
   {
    "name": "Phi-4-mini 3.8B",
@@ -257,7 +274,8 @@
     "reasoning",
     "general"
    ],
-   "note": "低配推理之选"
+   "note": "低配推理之选",
+   "engine": "ollama"
   },
   {
    "name": "gpt-oss 20B",
@@ -272,7 +290,8 @@
     "code",
     "general"
    ],
-   "note": "OpenAI开源，MoE推理快"
+   "note": "OpenAI开源，MoE推理快",
+   "engine": "ollama"
   },
   {
    "name": "gpt-oss 120B",
@@ -286,7 +305,8 @@
     "reasoning",
     "code"
    ],
-   "note": "需大内存工作站"
+   "note": "需大内存工作站",
+   "engine": "ollama"
   },
   {
    "name": "Mistral 7B",
@@ -300,7 +320,8 @@
     "general",
     "code"
    ],
-   "note": "欧洲老牌，速度快"
+   "note": "欧洲老牌，速度快",
+   "engine": "ollama"
   },
   {
    "name": "Mistral Small 24B",
@@ -315,7 +336,8 @@
     "code",
     "reasoning"
    ],
-   "note": "24B档全能"
+   "note": "24B档全能",
+   "engine": "ollama"
   },
   {
    "name": "GLM-4 9B",
@@ -329,7 +351,8 @@
     "chinese",
     "general"
    ],
-   "note": "国产中文，对话自然"
+   "note": "国产中文，对话自然",
+   "engine": "ollama"
   },
   {
    "name": "Yi 9B",
@@ -343,7 +366,1035 @@
     "chinese",
     "general"
    ],
-   "note": "中文长文本"
+   "note": "中文长文本",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen2.5 3B",
+   "tag": "qwen2.5:3b",
+   "platform": "阿里通义",
+   "params_b": 3.1,
+   "size_gb": 1.9,
+   "min_ram_gb": 6,
+   "min_vram_gb": 4,
+   "strengths": [
+    "chinese",
+    "general"
+   ],
+   "note": "小内存中文，核显可跑",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen2.5 72B",
+   "tag": "qwen2.5:72b",
+   "platform": "阿里通义",
+   "params_b": 72.7,
+   "size_gb": 47.0,
+   "min_ram_gb": 64,
+   "min_vram_gb": 48,
+   "strengths": [
+    "chinese",
+    "code",
+    "reasoning"
+   ],
+   "note": "中文旗舰，需64GB+内存",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen2.5-Coder 32B",
+   "tag": "qwen2.5-coder:32b",
+   "platform": "阿里通义",
+   "params_b": 32.5,
+   "size_gb": 20.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 22,
+   "strengths": [
+    "code"
+   ],
+   "note": "本地代码天花板档",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen3 4B",
+   "tag": "qwen3:4b",
+   "platform": "阿里通义",
+   "params_b": 4.0,
+   "size_gb": 2.5,
+   "min_ram_gb": 6,
+   "min_vram_gb": 4,
+   "strengths": [
+    "chinese",
+    "reasoning",
+    "general"
+   ],
+   "note": "小巧带思考，低配首选",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen3 30B MoE",
+   "tag": "qwen3:30b",
+   "platform": "阿里通义",
+   "params_b": 30.5,
+   "size_gb": 19.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 20,
+   "strengths": [
+    "chinese",
+    "reasoning",
+    "code"
+   ],
+   "note": "MoE激活3B，速度快质量高",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen3 32B",
+   "tag": "qwen3:32b",
+   "platform": "阿里通义",
+   "params_b": 32.8,
+   "size_gb": 20.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 22,
+   "strengths": [
+    "chinese",
+    "reasoning",
+    "code"
+   ],
+   "note": "Qwen3稠密旗舰",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen3-Coder 30B",
+   "tag": "qwen3-coder:30b",
+   "platform": "阿里通义",
+   "params_b": 30.5,
+   "size_gb": 19.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 20,
+   "strengths": [
+    "code",
+    "chinese"
+   ],
+   "note": "新一代代码MoE，智能体编程",
+   "engine": "ollama"
+  },
+  {
+   "name": "QwQ 32B",
+   "tag": "qwq:32b",
+   "platform": "阿里通义",
+   "params_b": 32.5,
+   "size_gb": 20.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 22,
+   "strengths": [
+    "reasoning",
+    "chinese"
+   ],
+   "note": "深度思考推理专用",
+   "engine": "ollama"
+  },
+  {
+   "name": "DeepSeek-R1 蒸馏 1.5B",
+   "tag": "deepseek-r1:1.5b",
+   "platform": "深度求索",
+   "params_b": 1.5,
+   "size_gb": 1.1,
+   "min_ram_gb": 4,
+   "min_vram_gb": 2,
+   "strengths": [
+    "reasoning"
+   ],
+   "note": "极小推理，任意电脑",
+   "engine": "ollama"
+  },
+  {
+   "name": "DeepSeek-R1 蒸馏 8B",
+   "tag": "deepseek-r1:8b",
+   "platform": "深度求索",
+   "params_b": 8.0,
+   "size_gb": 5.2,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "reasoning",
+    "chinese"
+   ],
+   "note": "Llama蒸馏推理版",
+   "engine": "ollama"
+  },
+  {
+   "name": "DeepSeek-R1 蒸馏 70B",
+   "tag": "deepseek-r1:70b",
+   "platform": "深度求索",
+   "params_b": 70.6,
+   "size_gb": 43.0,
+   "min_ram_gb": 64,
+   "min_vram_gb": 44,
+   "strengths": [
+    "reasoning",
+    "code"
+   ],
+   "note": "本地推理最强档，需大内存",
+   "engine": "ollama"
+  },
+  {
+   "name": "DeepSeek-Coder 6.7B",
+   "tag": "deepseek-coder:6.7b",
+   "platform": "深度求索",
+   "params_b": 6.7,
+   "size_gb": 3.8,
+   "min_ram_gb": 8,
+   "min_vram_gb": 5,
+   "strengths": [
+    "code"
+   ],
+   "note": "经典代码模型",
+   "engine": "ollama"
+  },
+  {
+   "name": "DeepSeek-Coder-V2 16B",
+   "tag": "deepseek-coder-v2:16b",
+   "platform": "深度求索",
+   "params_b": 15.7,
+   "size_gb": 8.9,
+   "min_ram_gb": 16,
+   "min_vram_gb": 10,
+   "strengths": [
+    "code",
+    "chinese"
+   ],
+   "note": "MoE代码，补全强",
+   "engine": "ollama"
+  },
+  {
+   "name": "Llama 3.2 1B",
+   "tag": "llama3.2:1b",
+   "platform": "Meta",
+   "params_b": 1.2,
+   "size_gb": 1.3,
+   "min_ram_gb": 4,
+   "min_vram_gb": 2,
+   "strengths": [
+    "general"
+   ],
+   "note": "最小Llama，老电脑也能跑",
+   "engine": "ollama"
+  },
+  {
+   "name": "Llama 3.1 70B",
+   "tag": "llama3.1:70b",
+   "platform": "Meta",
+   "params_b": 70.6,
+   "size_gb": 43.0,
+   "min_ram_gb": 64,
+   "min_vram_gb": 44,
+   "strengths": [
+    "general",
+    "code",
+    "reasoning"
+   ],
+   "note": "英文旗舰，需64GB内存",
+   "engine": "ollama"
+  },
+  {
+   "name": "Llama 4 Scout 109B",
+   "tag": "llama4:16x17b",
+   "platform": "Meta",
+   "params_b": 109.0,
+   "size_gb": 67.0,
+   "min_ram_gb": 96,
+   "min_vram_gb": 68,
+   "strengths": [
+    "general",
+    "vision",
+    "video"
+   ],
+   "note": "MoE多模态，需工作站内存",
+   "engine": "ollama"
+  },
+  {
+   "name": "Gemma 3 1B",
+   "tag": "gemma3:1b",
+   "platform": "Google",
+   "params_b": 1.0,
+   "size_gb": 0.8,
+   "min_ram_gb": 4,
+   "min_vram_gb": 2,
+   "strengths": [
+    "general"
+   ],
+   "note": "极小通用，秒下载",
+   "engine": "ollama"
+  },
+  {
+   "name": "Gemma 2 9B",
+   "tag": "gemma2:9b",
+   "platform": "Google",
+   "params_b": 9.2,
+   "size_gb": 5.4,
+   "min_ram_gb": 10,
+   "min_vram_gb": 7,
+   "strengths": [
+    "general",
+    "chinese"
+   ],
+   "note": "上一代均衡档",
+   "engine": "ollama"
+  },
+  {
+   "name": "Gemma 2 27B",
+   "tag": "gemma2:27b",
+   "platform": "Google",
+   "params_b": 27.2,
+   "size_gb": 16.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 18,
+   "strengths": [
+    "general",
+    "reasoning"
+   ],
+   "note": "上一代旗舰",
+   "engine": "ollama"
+  },
+  {
+   "name": "CodeGemma 7B",
+   "tag": "codegemma:7b",
+   "platform": "Google",
+   "params_b": 8.5,
+   "size_gb": 5.0,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "code"
+   ],
+   "note": "Google代码补全",
+   "engine": "ollama"
+  },
+  {
+   "name": "Phi-3 3.8B",
+   "tag": "phi3:3.8b",
+   "platform": "微软",
+   "params_b": 3.8,
+   "size_gb": 2.2,
+   "min_ram_gb": 6,
+   "min_vram_gb": 4,
+   "strengths": [
+    "general",
+    "reasoning"
+   ],
+   "note": "小参数高智商",
+   "engine": "ollama"
+  },
+  {
+   "name": "Phi-3 14B",
+   "tag": "phi3:14b",
+   "platform": "微软",
+   "params_b": 14.0,
+   "size_gb": 7.9,
+   "min_ram_gb": 16,
+   "min_vram_gb": 9,
+   "strengths": [
+    "reasoning",
+    "code"
+   ],
+   "note": "中等推理档",
+   "engine": "ollama"
+  },
+  {
+   "name": "Phi-4-mini推理 3.8B",
+   "tag": "phi4-mini-reasoning:3.8b",
+   "platform": "微软",
+   "params_b": 3.8,
+   "size_gb": 3.2,
+   "min_ram_gb": 6,
+   "min_vram_gb": 4,
+   "strengths": [
+    "reasoning"
+   ],
+   "note": "小模型深度推理",
+   "engine": "ollama"
+  },
+  {
+   "name": "Mistral Nemo 12B",
+   "tag": "mistral-nemo:12b",
+   "platform": "Mistral AI",
+   "params_b": 12.2,
+   "size_gb": 7.1,
+   "min_ram_gb": 16,
+   "min_vram_gb": 9,
+   "strengths": [
+    "general",
+    "code",
+    "chinese"
+   ],
+   "note": "128K长上下文",
+   "engine": "ollama"
+  },
+  {
+   "name": "Codestral 22B",
+   "tag": "codestral:22b",
+   "platform": "Mistral AI",
+   "params_b": 22.2,
+   "size_gb": 13.0,
+   "min_ram_gb": 24,
+   "min_vram_gb": 15,
+   "strengths": [
+    "code"
+   ],
+   "note": "代码生成/补全专用",
+   "engine": "ollama"
+  },
+  {
+   "name": "Devstral 24B",
+   "tag": "devstral:24b",
+   "platform": "Mistral AI",
+   "params_b": 23.6,
+   "size_gb": 14.0,
+   "min_ram_gb": 24,
+   "min_vram_gb": 16,
+   "strengths": [
+    "code"
+   ],
+   "note": "智能体写代码专用",
+   "engine": "ollama"
+  },
+  {
+   "name": "Magistral 24B",
+   "tag": "magistral:24b",
+   "platform": "Mistral AI",
+   "params_b": 23.6,
+   "size_gb": 14.0,
+   "min_ram_gb": 24,
+   "min_vram_gb": 16,
+   "strengths": [
+    "reasoning",
+    "general"
+   ],
+   "note": "Mistral推理模型",
+   "engine": "ollama"
+  },
+  {
+   "name": "Mistral Large 123B",
+   "tag": "mistral-large:123b",
+   "platform": "Mistral AI",
+   "params_b": 123.0,
+   "size_gb": 73.0,
+   "min_ram_gb": 96,
+   "min_vram_gb": 74,
+   "strengths": [
+    "general",
+    "code",
+    "reasoning"
+   ],
+   "note": "欧洲旗舰，需大内存",
+   "engine": "ollama"
+  },
+  {
+   "name": "Yi 34B",
+   "tag": "yi:34b",
+   "platform": "零一万物",
+   "params_b": 34.4,
+   "size_gb": 20.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 22,
+   "strengths": [
+    "chinese",
+    "general"
+   ],
+   "note": "中文大模型档",
+   "engine": "ollama"
+  },
+  {
+   "name": "Yi-Coder 9B",
+   "tag": "yi-coder:9b",
+   "platform": "零一万物",
+   "params_b": 8.8,
+   "size_gb": 5.0,
+   "min_ram_gb": 10,
+   "min_vram_gb": 7,
+   "strengths": [
+    "code",
+    "chinese"
+   ],
+   "note": "国产代码模型",
+   "engine": "ollama"
+  },
+  {
+   "name": "InternLM2 7B",
+   "tag": "internlm2:7b",
+   "platform": "上海人工智能实验室",
+   "params_b": 7.0,
+   "size_gb": 4.0,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "chinese",
+    "general"
+   ],
+   "note": "书生·浦语，中文推理",
+   "engine": "ollama"
+  },
+  {
+   "name": "Command-R 35B",
+   "tag": "command-r:35b",
+   "platform": "Cohere",
+   "params_b": 35.0,
+   "size_gb": 20.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 22,
+   "strengths": [
+    "general",
+    "reasoning"
+   ],
+   "note": "RAG/工具调用强",
+   "engine": "ollama"
+  },
+  {
+   "name": "Aya Expanse 8B",
+   "tag": "aya-expanse:8b",
+   "platform": "Cohere",
+   "params_b": 8.0,
+   "size_gb": 4.9,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "general",
+    "chinese"
+   ],
+   "note": "多语言专长",
+   "engine": "ollama"
+  },
+  {
+   "name": "Aya Expanse 32B",
+   "tag": "aya-expanse:32b",
+   "platform": "Cohere",
+   "params_b": 32.0,
+   "size_gb": 19.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 21,
+   "strengths": [
+    "general",
+    "chinese"
+   ],
+   "note": "多语言旗舰档",
+   "engine": "ollama"
+  },
+  {
+   "name": "Hermes 3 8B",
+   "tag": "hermes3:8b",
+   "platform": "Nous Research",
+   "params_b": 8.0,
+   "size_gb": 4.7,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "general",
+    "reasoning"
+   ],
+   "note": "指令跟随/角色扮演好",
+   "engine": "ollama"
+  },
+  {
+   "name": "Hermes 3 70B",
+   "tag": "hermes3:70b",
+   "platform": "Nous Research",
+   "params_b": 70.6,
+   "size_gb": 43.0,
+   "min_ram_gb": 64,
+   "min_vram_gb": 44,
+   "strengths": [
+    "general",
+    "reasoning",
+    "code"
+   ],
+   "note": "大号指令模型",
+   "engine": "ollama"
+  },
+  {
+   "name": "Dolphin 3 8B",
+   "tag": "dolphin3:8b",
+   "platform": "Cognitive Computations",
+   "params_b": 8.0,
+   "size_gb": 4.9,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "general"
+   ],
+   "note": "开放式对话",
+   "engine": "ollama"
+  },
+  {
+   "name": "Granite 3.3 8B",
+   "tag": "granite3.3:8b",
+   "platform": "IBM",
+   "params_b": 8.2,
+   "size_gb": 4.9,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "general",
+    "code"
+   ],
+   "note": "企业级开源，工具调用",
+   "engine": "ollama"
+  },
+  {
+   "name": "Falcon 3 10B",
+   "tag": "falcon3:10b",
+   "platform": "TII",
+   "params_b": 10.0,
+   "size_gb": 6.3,
+   "min_ram_gb": 12,
+   "min_vram_gb": 8,
+   "strengths": [
+    "general",
+    "code"
+   ],
+   "note": "阿联酋开源模型",
+   "engine": "ollama"
+  },
+  {
+   "name": "EXAONE 3.5 7.8B",
+   "tag": "exaone3.5:7.8b",
+   "platform": "LG",
+   "params_b": 7.8,
+   "size_gb": 4.8,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "general",
+    "chinese"
+   ],
+   "note": "韩国LG出品，多语言",
+   "engine": "ollama"
+  },
+  {
+   "name": "Cogito 14B",
+   "tag": "cogito:14b",
+   "platform": "Deep Cogito",
+   "params_b": 14.8,
+   "size_gb": 9.0,
+   "min_ram_gb": 16,
+   "min_vram_gb": 10,
+   "strengths": [
+    "reasoning",
+    "general"
+   ],
+   "note": "混合推理，思考可开关",
+   "engine": "ollama"
+  },
+  {
+   "name": "Cogito 32B",
+   "tag": "cogito:32b",
+   "platform": "Deep Cogito",
+   "params_b": 32.8,
+   "size_gb": 20.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 22,
+   "strengths": [
+    "reasoning",
+    "code"
+   ],
+   "note": "大号混合推理",
+   "engine": "ollama"
+  },
+  {
+   "name": "SmolLM2 1.7B",
+   "tag": "smollm2:1.7b",
+   "platform": "Hugging Face",
+   "params_b": 1.7,
+   "size_gb": 1.0,
+   "min_ram_gb": 4,
+   "min_vram_gb": 2,
+   "strengths": [
+    "general"
+   ],
+   "note": "极小全能，低配救星",
+   "engine": "ollama"
+  },
+  {
+   "name": "TinyLlama 1.1B",
+   "tag": "tinyllama:1.1b",
+   "platform": "TinyLlama",
+   "params_b": 1.1,
+   "size_gb": 0.6,
+   "min_ram_gb": 4,
+   "min_vram_gb": 2,
+   "strengths": [
+    "general"
+   ],
+   "note": "最小模型，练手/测试",
+   "engine": "ollama"
+  },
+  {
+   "name": "Solar 10.7B",
+   "tag": "solar:10.7b",
+   "platform": "Upstage",
+   "params_b": 10.7,
+   "size_gb": 6.1,
+   "min_ram_gb": 12,
+   "min_vram_gb": 8,
+   "strengths": [
+    "general",
+    "reasoning"
+   ],
+   "note": "10B档口碑之作",
+   "engine": "ollama"
+  },
+  {
+   "name": "WizardLM2 7B",
+   "tag": "wizardlm2:7b",
+   "platform": "微软",
+   "params_b": 7.2,
+   "size_gb": 4.1,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "general",
+    "reasoning"
+   ],
+   "note": "复杂指令跟随",
+   "engine": "ollama"
+  },
+  {
+   "name": "StarCoder2 15B",
+   "tag": "starcoder2:15b",
+   "platform": "BigCode",
+   "params_b": 15.0,
+   "size_gb": 9.1,
+   "min_ram_gb": 16,
+   "min_vram_gb": 10,
+   "strengths": [
+    "code"
+   ],
+   "note": "600+编程语言",
+   "engine": "ollama"
+  },
+  {
+   "name": "Code Llama 13B",
+   "tag": "codellama:13b",
+   "platform": "Meta",
+   "params_b": 13.0,
+   "size_gb": 7.4,
+   "min_ram_gb": 16,
+   "min_vram_gb": 9,
+   "strengths": [
+    "code"
+   ],
+   "note": "经典代码模型",
+   "engine": "ollama"
+  },
+  {
+   "name": "Code Llama 34B",
+   "tag": "codellama:34b",
+   "platform": "Meta",
+   "params_b": 34.0,
+   "size_gb": 19.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 21,
+   "strengths": [
+    "code"
+   ],
+   "note": "大号代码生成",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen2.5-VL 7B",
+   "tag": "qwen2.5vl:7b",
+   "platform": "阿里通义",
+   "params_b": 8.3,
+   "size_gb": 6.0,
+   "min_ram_gb": 10,
+   "min_vram_gb": 7,
+   "strengths": [
+    "video",
+    "vision",
+    "chinese"
+   ],
+   "note": "视频剪辑首选：看画面、写分镜/字幕/脚本",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen2.5-VL 3B",
+   "tag": "qwen2.5vl:3b",
+   "platform": "阿里通义",
+   "params_b": 3.8,
+   "size_gb": 3.2,
+   "min_ram_gb": 6,
+   "min_vram_gb": 4,
+   "strengths": [
+    "video",
+    "vision",
+    "chinese"
+   ],
+   "note": "轻量视频理解，低配可跑",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen2.5-VL 32B",
+   "tag": "qwen2.5vl:32b",
+   "platform": "阿里通义",
+   "params_b": 33.0,
+   "size_gb": 21.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 23,
+   "strengths": [
+    "video",
+    "vision",
+    "chinese"
+   ],
+   "note": "视频理解旗舰，细节最准",
+   "engine": "ollama"
+  },
+  {
+   "name": "Qwen3-VL 8B",
+   "tag": "qwen3-vl:8b",
+   "platform": "阿里通义",
+   "params_b": 8.8,
+   "size_gb": 6.1,
+   "min_ram_gb": 10,
+   "min_vram_gb": 7,
+   "strengths": [
+    "video",
+    "vision",
+    "chinese"
+   ],
+   "note": "新一代视频/图片理解",
+   "engine": "ollama"
+  },
+  {
+   "name": "LLaVA 13B",
+   "tag": "llava:13b",
+   "platform": "LLaVA",
+   "params_b": 13.0,
+   "size_gb": 8.0,
+   "min_ram_gb": 16,
+   "min_vram_gb": 9,
+   "strengths": [
+    "video",
+    "vision"
+   ],
+   "note": "经典看图/视频帧分析",
+   "engine": "ollama"
+  },
+  {
+   "name": "LLaVA 7B",
+   "tag": "llava:7b",
+   "platform": "LLaVA",
+   "params_b": 7.3,
+   "size_gb": 4.7,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "vision",
+    "video"
+   ],
+   "note": "入门视觉模型",
+   "engine": "ollama"
+  },
+  {
+   "name": "LLaVA-Llama3 8B",
+   "tag": "llava-llama3:8b",
+   "platform": "LLaVA",
+   "params_b": 8.0,
+   "size_gb": 5.5,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "vision",
+    "video"
+   ],
+   "note": "Llama3底座视觉版",
+   "engine": "ollama"
+  },
+  {
+   "name": "MiniCPM-V 8B",
+   "tag": "minicpm-v:8b",
+   "platform": "面壁智能",
+   "params_b": 8.0,
+   "size_gb": 5.5,
+   "min_ram_gb": 8,
+   "min_vram_gb": 6,
+   "strengths": [
+    "vision",
+    "video",
+    "chinese"
+   ],
+   "note": "国产多模态，OCR强",
+   "engine": "ollama"
+  },
+  {
+   "name": "Llama 3.2 Vision 11B",
+   "tag": "llama3.2-vision:11b",
+   "platform": "Meta",
+   "params_b": 10.7,
+   "size_gb": 7.9,
+   "min_ram_gb": 16,
+   "min_vram_gb": 9,
+   "strengths": [
+    "vision",
+    "video"
+   ],
+   "note": "Meta官方视觉模型",
+   "engine": "ollama"
+  },
+  {
+   "name": "Moondream 1.8B",
+   "tag": "moondream:1.8b",
+   "platform": "Moondream",
+   "params_b": 1.9,
+   "size_gb": 1.7,
+   "min_ram_gb": 4,
+   "min_vram_gb": 3,
+   "strengths": [
+    "vision",
+    "video"
+   ],
+   "note": "极小看图，任意电脑",
+   "engine": "ollama"
+  },
+  {
+   "name": "Wan2.2 文生视频 5B",
+   "tag": "wan2.2:5b",
+   "platform": "阿里通义",
+   "params_b": 5.0,
+   "size_gb": 10.0,
+   "min_ram_gb": 16,
+   "min_vram_gb": 8,
+   "strengths": [
+    "video"
+   ],
+   "note": "文生/图生视频，8GB显存可跑（需ComfyUI）",
+   "engine": "comfyui"
+  },
+  {
+   "name": "Wan2.2 文生视频 14B",
+   "tag": "wan2.2:14b",
+   "platform": "阿里通义",
+   "params_b": 14.0,
+   "size_gb": 28.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 16,
+   "strengths": [
+    "video"
+   ],
+   "note": "视频生成质量旗舰（需ComfyUI+大显存）",
+   "engine": "comfyui"
+  },
+  {
+   "name": "FramePack 视频生成",
+   "tag": "framepack:13b",
+   "platform": "FramePack",
+   "params_b": 13.0,
+   "size_gb": 25.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 6,
+   "strengths": [
+    "video"
+   ],
+   "note": "6GB显存生成长视频（需ComfyUI）",
+   "engine": "comfyui"
+  },
+  {
+   "name": "LTX-Video 2B",
+   "tag": "ltx-video:2b",
+   "platform": "Lightricks",
+   "params_b": 2.0,
+   "size_gb": 6.0,
+   "min_ram_gb": 16,
+   "min_vram_gb": 8,
+   "strengths": [
+    "video"
+   ],
+   "note": "生成速度最快的视频模型（需ComfyUI）",
+   "engine": "comfyui"
+  },
+  {
+   "name": "CogVideoX 5B",
+   "tag": "cogvideox:5b",
+   "platform": "智谱",
+   "params_b": 5.0,
+   "size_gb": 11.0,
+   "min_ram_gb": 24,
+   "min_vram_gb": 12,
+   "strengths": [
+    "video",
+    "chinese"
+   ],
+   "note": "国产文生视频（需ComfyUI）",
+   "engine": "comfyui"
+  },
+  {
+   "name": "HunyuanVideo 13B",
+   "tag": "hunyuan-video:13b",
+   "platform": "腾讯混元",
+   "params_b": 13.0,
+   "size_gb": 25.0,
+   "min_ram_gb": 32,
+   "min_vram_gb": 24,
+   "strengths": [
+    "video",
+    "chinese"
+   ],
+   "note": "腾讯视频生成旗舰（需ComfyUI）",
+   "engine": "comfyui"
+  },
+  {
+   "name": "Nomic Embed",
+   "tag": "nomic-embed-text:latest",
+   "platform": "Nomic",
+   "params_b": 0.1,
+   "size_gb": 0.3,
+   "min_ram_gb": 2,
+   "min_vram_gb": 1,
+   "strengths": [
+    "embedding"
+   ],
+   "note": "本地知识库检索，极小",
+   "engine": "ollama"
+  },
+  {
+   "name": "BGE-M3",
+   "tag": "bge-m3:latest",
+   "platform": "智源研究院",
+   "params_b": 0.6,
+   "size_gb": 1.2,
+   "min_ram_gb": 4,
+   "min_vram_gb": 2,
+   "strengths": [
+    "embedding",
+    "chinese"
+   ],
+   "note": "中文检索最强档",
+   "engine": "ollama"
+  },
+  {
+   "name": "MXBAI Embed Large",
+   "tag": "mxbai-embed-large:latest",
+   "platform": "Mixedbread",
+   "params_b": 0.3,
+   "size_gb": 0.7,
+   "min_ram_gb": 2,
+   "min_vram_gb": 1,
+   "strengths": [
+    "embedding"
+   ],
+   "note": "英文检索高精度",
+   "engine": "ollama"
+  },
+  {
+   "name": "All-MiniLM",
+   "tag": "all-minilm:latest",
+   "platform": "Sentence Transformers",
+   "params_b": 0.0,
+   "size_gb": 0.1,
+   "min_ram_gb": 2,
+   "min_vram_gb": 1,
+   "strengths": [
+    "embedding"
+   ],
+   "note": "最小向量模型",
+   "engine": "ollama"
   }
  ]
 }

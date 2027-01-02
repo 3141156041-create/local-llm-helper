@@ -1,4 +1,4 @@
-> 🖥️ **Clean window**: download `local-llm-helper-windows.exe` from Releases and double-click — sidebar Discover / Installed / Chat, click Get to deploy an Ollama model in one click (auto-installs Ollama, progress shown, chat right after), 10 languages. Args still run the CLI; `--tk` is the legacy window.
+> 🖥️ **Clean window**: download `local-llm-helper-windows.exe` from Releases and double-click — sidebar Discover / Installed / Chat, 93 models incl. video-editing (Qwen-VL/LLaVA) and video-generation (Wan2.2 etc., via ComfyUI); click Get to deploy an Ollama model in one click (auto-installs Ollama, byte-level realtime progress: downloaded/remaining/speed/ETA, chat right after), 10 languages. Args still run the CLI; `--tk` is the legacy window.
 
 ![Window](screenshots/window-discover.png)
 

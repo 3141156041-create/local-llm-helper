@@ -125,14 +125,16 @@ def state_payload(lang=DEFAULT_LANG, refresh=False):
     installed = installed_tags()
     catalog_version, catalog, catalog_source = updates.current_catalog()
     rec_tags = {m.tag for use in ("chinese", "code", "reasoning",
-                                   "general", "vision")
+                                   "general", "vision", "video")
                 for m, _ in recommend(hw, use, limit=3, catalog=catalog)}
-    best = recommend(hw, "general", limit=1, catalog=catalog)
+    best_use = "chinese" if lang in ("zh-CN", "ja", "ko") else "general"
+    best = recommend(hw, best_use, limit=1, catalog=catalog)
     best_tag = best[0][0].tag if best else ""
     models = [{
         "name": m.name, "tag": m.tag, "platform": m.platform,
         "params_b": m.params_b, "size_gb": m.size_gb,
         "strengths": list(m.strengths),
+        "engine": getattr(m, "engine", "ollama"),
         "note": model_note(m.tag, lang, m.note),
         "tier": tier(m, hw),
         "installed": m.tag in installed,
@@ -164,11 +166,29 @@ def _set_job(job, **kw):
         job.update(kw)
 
 
+def _job_progress(job, snap, message):
+    """把字节级进度快照写进 job（前端 0.5 秒轮询实时显示）。"""
+    kw = {"message": message, "updated_at": time.time()}
+    if isinstance(snap, dict):
+        if snap.get("percent") is not None:
+            kw["progress"] = round(float(snap["percent"]), 1)
+        for key in ("downloaded_bytes", "total_bytes", "remaining_bytes",
+                    "speed_bps", "eta_seconds", "elapsed_seconds", "stage"):
+            if snap.get(key) is not None:
+                kw[key] = snap[key]
+    elif isinstance(snap, (int, float)):
+        kw["progress"] = round(float(snap), 1)
+    _set_job(job, **kw)
+
+
 def _deploy_worker(job, tag, lang):
     u = UI[normalize_lang(lang)]
     try:
         _, catalog, _ = updates.current_catalog()
         model = next((m for m in catalog if m.tag == tag), None)
+        if model is not None and getattr(model, "engine", "ollama") != "ollama":
+            _set_job(job, status="error", message=u["comfyui_note"])
+            return
         hw = hardware()
         if model and hw.disk_free_gb and \
                 hw.disk_free_gb < model.size_gb * 1.15:
@@ -176,22 +196,43 @@ def _deploy_worker(job, tag, lang):
                      message=u["disk_low"].replace("{need}", str(model.size_gb))
                      .replace("{free}", str(hw.disk_free_gb)))
             return
+        _set_job(job, started_at=time.time(), stage="preparing")
         if not installer.ollama_installed():
-            _set_job(job, message=u["installing"], progress=2)
+            _set_job(job, message=u["installing"], progress=0, stage="install")
             ok, message = installer.install_ollama(
-                lang, progress=lambda pct: _set_job(
-                    job, progress=max(2, pct // 4)))
+                lang, progress=lambda snap: _job_progress(
+                    job, snap, u["installing"]))
             if not ok:
                 _set_job(job, status="error", message=message or u["failed"])
                 return
         if tag in installed_tags():
             ensure_serve()
-            _set_job(job, status="done", progress=100, message=u["done"])
+            _set_job(job, status="done", progress=100, message=u["done"],
+                     remaining_bytes=0, eta_seconds=0)
             return
         if not ensure_serve():
             _set_job(job, status="error", message=u["serve_failed"])
             return
-        _set_job(job, message=u["pulling"], progress=5)
+        _set_job(job, message=u["pulling"], progress=0, stage="pulling",
+                 downloaded_bytes=0,
+                 total_bytes=int(model.size_gb * 1_000_000_000) if model else 0)
+        # 主路径：Ollama /api/pull 流式接口，字节级实时进度
+        # （已下载/还剩多少/速度/预计剩余），不再卡在固定百分比。
+        ok, message, saw = installer.pull_via_api(
+            tag, OLLAMA_API,
+            on_progress=lambda snap: _job_progress(job, snap, u["pulling"]),
+            register_resp=lambda resp: _set_job(job, _resp=resp))
+        if job.get("status") == "cancelled":
+            return
+        if ok:
+            ensure_serve()
+            _set_job(job, status="done", progress=100, message=u["done"],
+                     remaining_bytes=0, eta_seconds=0)
+            return
+        if saw:
+            _set_job(job, status="error", message=message or u["failed"])
+            return
+        # 兜底：API 不可用时走 CLI，无缓冲读 + 解析字节/速度
         exe = installer.find_ollama() or "ollama"
         kwargs = {"stdout": subprocess.PIPE, "stderr": subprocess.STDOUT,
                   "stdin": subprocess.DEVNULL}
@@ -200,29 +241,36 @@ def _deploy_worker(job, tag, lang):
                 subprocess, "CREATE_NO_WINDOW", 0)
         proc = subprocess.Popen([exe, "pull", tag], **kwargs)
         _set_job(job, _proc=proc)
-        tail, buf = "", ""
+        tail, buf = "", b""
         while True:
-            chunk = proc.stdout.read(4096)
+            try:
+                chunk = os.read(proc.stdout.fileno(), 4096)
+            except Exception:
+                chunk = proc.stdout.read(4096)
             if not chunk:
                 break
-            buf += chunk.decode("utf-8", errors="replace")
-            tail = (tail + buf)[-800:]
-            for pct in re.findall(r"(\d{1,3})%", buf):
-                _set_job(job, progress=max(5, min(99, int(pct))),
-                         message=u["pulling"])
-            buf = buf[-200:]
+            buf += chunk
+            parts = re.split(rb"[\r\n]+", buf)
+            buf = parts.pop() if parts else b""
+            for part in parts:
+                text = part.decode("utf-8", errors="replace")
+                tail = (tail + text)[-800:]
+                snap = installer.parse_pull_line(text)
+                if snap:
+                    _job_progress(job, snap, u["pulling"])
         proc.wait()
         if job.get("status") == "cancelled":
             return
         if proc.returncode == 0:
             ensure_serve()
-            _set_job(job, status="done", progress=100, message=u["done"])
+            _set_job(job, status="done", progress=100, message=u["done"],
+                     remaining_bytes=0, eta_seconds=0)
         else:
             _set_job(job, status="error",
                      message=tail.strip()[-300:] or u["failed"])
     except Exception as exc:  # never crash the window
-        _set_job(job, status="error", message=str(exc))
-
+        if job.get("status") != "cancelled":
+            _set_job(job, status="error", message=str(exc))
 
 def start_deploy(tag, lang=DEFAULT_LANG):
     if not valid_tag(tag):
@@ -234,7 +282,10 @@ def start_deploy(tag, lang=DEFAULT_LANG):
                     return job
                 raise RuntimeError("busy")
         job = {"id": uuid.uuid4().hex, "tag": tag, "status": "running",
-               "progress": 0, "message": ""}
+               "progress": 0, "message": "", "downloaded_bytes": 0,
+               "total_bytes": 0, "remaining_bytes": 0, "speed_bps": 0,
+               "eta_seconds": None, "elapsed_seconds": 0, "stage": "",
+               "started_at": time.time(), "updated_at": time.time()}
         _jobs[job["id"]] = job
     threading.Thread(target=_deploy_worker, args=(job, tag, lang),
                      daemon=True).start()
@@ -246,6 +297,12 @@ def cancel_deploy(job_id):
     if not job or job["status"] != "running":
         return False
     _set_job(job, status="cancelled", message="")
+    resp = job.get("_resp")
+    if resp is not None:
+        try:
+            resp.close()
+        except Exception:
+            pass
     proc = job.get("_proc")
     if proc is not None:
         try:
@@ -473,7 +530,7 @@ def self_test():
         with urllib.request.urlopen(base + "/api/state?lang=en",
                                     timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-        assert len(data["models"]) >= 20 and "hardware" in data
+        assert len(data["models"]) >= 80 and "hardware" in data
     finally:
         srv.shutdown()
         srv.server_close()

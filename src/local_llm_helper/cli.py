@@ -30,7 +30,9 @@ def show_recommend(hw: Hardware, use_case: str, lang: str = DEFAULT_LANG):
     picks = recommend(hw, use_case)
     for i, (m, tr) in enumerate(picks, 1):
         print(f"  {i}. {m.name} [{m.platform}] {m.size_gb}GB {tier_label(tr, lang)}")
-        print(f"     {model_note(m.tag, lang, m.note)}  →  ollama pull {m.tag}")
+        how = (f"ollama pull {m.tag}" if getattr(m, "engine", "ollama") == "ollama"
+               else "ComfyUI")
+        print(f"     {model_note(m.tag, lang, m.note)}  →  {how}")
     return picks
 
 
@@ -50,6 +52,11 @@ def ensure_ollama(yes: bool, lang: str = DEFAULT_LANG) -> bool:
 
 
 def deploy(tag: str, yes: bool, do_chat: bool = True, lang: str = DEFAULT_LANG) -> int:
+    model = next((m for m in CATALOG if m.tag == tag), None)
+    if model is not None and getattr(model, "engine", "ollama") != "ollama":
+        print(model.note)
+        print("ComfyUI: https://github.com/comfyanonymous/ComfyUI")
+        return 0
     if not ensure_ollama(yes, lang):
         return 1
     if tag in installer.installed_models():
@@ -166,8 +173,10 @@ def main(argv=None) -> int:
     if args.cmd == "list":
         hw = detect()
         for m in CATALOG:
+            how = (f"ollama pull {m.tag}"
+                   if getattr(m, "engine", "ollama") == "ollama" else "ComfyUI")
             print(f"{m.name:28s} [{m.platform}] {m.size_gb:5.1f}GB  "
-                  f"{tier_label(tier(m, hw), lang):18s} ollama pull {m.tag}")
+                  f"{tier_label(tier(m, hw), lang):18s} {how}")
         return 0
     if args.cmd == "recommend":
         hw = detect()

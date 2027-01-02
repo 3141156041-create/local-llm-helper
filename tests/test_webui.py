@@ -62,6 +62,9 @@ class TestApi(unittest.TestCase):
                                         return_value=[]), \
              unittest.mock.patch.object(webui, "ensure_serve",
                                         return_value=True), \
+             unittest.mock.patch.object(
+                 webui.installer, "pull_via_api",
+                 return_value=(False, "api down", False)), \
              unittest.mock.patch.object(webui.subprocess, "Popen",
                                         return_value=fake):
             webui._deploy_worker(job, "qwen2.5:7b", "zh-CN")

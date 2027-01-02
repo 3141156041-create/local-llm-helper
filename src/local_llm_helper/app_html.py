@@ -179,7 +179,11 @@ _EXTRA_KEYS = ["detecting", "redetect", "disk_free", "best_title",
                "best_deploy", "update_catalog", "check_update",
                "catalog_updated", "up_to_date", "new_version",
                "download_update", "updating", "disk_low", "serve_failed",
-               "cancel_deploy", "hw_failed", "version_label", "busy"]
+               "cancel_deploy", "hw_failed", "version_label", "busy",
+               "use_video", "use_embedding", "downloaded_label",
+               "remaining_label", "speed_label", "eta_label",
+               "elapsed_label", "how_install", "comfyui_note",
+               "comfyui_steps", "engine_label", "models_count"]
 _EXTRA_ROWS = {
  "zh-CN": ["正在自动检测这台电脑…", "重新检测", "磁盘可用", "最适合这台电脑",
    "一键部署这个模型", "更新模型列表", "检查软件更新", "模型列表已更新",
@@ -187,27 +191,31 @@ _EXTRA_ROWS = {
    "磁盘空间不足：需要约 {need} GB，可用 {free} GB",
    "Ollama 服务启动失败，请重试或重启电脑后再试", "取消部署",
    "没检测到硬件信息，推荐可能不准，可点重新检测", "版本",
-   "已有模型正在部署，等它完成或先取消"],
+   "已有模型正在部署，等它完成或先取消",
+   "视频剪辑/生成", "知识库", "已下载", "还剩", "速度", "预计还需", "已等待", "安装方法", "这是视频生成模型，Ollama 装不了，需要 ComfyUI 引擎", "安装方法：1）装 ComfyUI（或用我们的「本地AI工具箱」，已内置视频生成）；2）在 ComfyUI 里下载对应模型权重；3）文生/图生视频。上面的「视频剪辑」Ollama 模型可直接一键部署，做看画面、写分镜、字幕和脚本。", "运行引擎", "{count} 个模型"],
  "en": ["Detecting this computer…", "Re-detect", "Disk free", "Best for this computer",
    "Deploy this model in one click", "Update model list", "Check for updates",
    "Model list updated", "Already up to date", "New version", "Download update",
    "Updating…", "Not enough disk: needs ~{need} GB, {free} GB free",
    "Ollama service failed to start — retry or restart the computer",
    "Cancel deploy", "Hardware not detected; picks may be off — try re-detect",
-   "Version", "Another model is deploying; wait or cancel it first"],
+   "Version", "Another model is deploying; wait or cancel it first",
+   "Video edit/gen", "Knowledge base", "Downloaded", "Remaining", "Speed", "ETA", "Elapsed", "How to install", "Video-generation model — needs the ComfyUI engine, not Ollama", "How: 1) Install ComfyUI (or our Local AI Studio, which has video generation built in); 2) download the model weights in ComfyUI; 3) generate text/image-to-video. The Ollama video-editing models above deploy in one click for scene analysis, storyboards, subtitles and scripts.", "Engine", "{count} models"],
  "ja": ["このPCを検出中…", "再検出", "ディスク空き", "このPCに最適",
    "このモデルをワンクリック導入", "モデル一覧を更新", "ソフトウェア更新を確認",
    "モデル一覧を更新しました", "最新版です", "新バージョン", "新版をダウンロード",
    "更新中…", "ディスク不足：約{need}GB必要、空き{free}GB",
    "Ollamaサービス起動失敗 — 再試行してください", "導入をキャンセル",
    "ハードウェア未検出 — 再検出してください", "バージョン",
-   "別のモデルを導入中です"],
+   "別のモデルを導入中です",
+   "動画編集/生成", "ナレッジ", "ダウンロード済み", "残り", "速度", "残り時間", "経過", "導入方法", "動画生成モデルです。Ollamaでは入らずComfyUIが必要です", "方法：1）ComfyUIを導入（または動画生成内蔵のLocal AI Studio）；2）ComfyUIで重みをダウンロード；3）テキスト/画像から動画生成。上のOllama動画編集モデルはワンクリック導入できます。", "エンジン", "{count} モデル"],
  "ko": ["이 컴퓨터 감지 중…", "다시 감지", "디스크 여유", "이 컴퓨터에 최적",
    "이 모델 원클릭 배포", "모델 목록 업데이트", "소프트웨어 업데이트 확인",
    "모델 목록 업데이트됨", "최신 버전입니다", "새 버전", "새 버전 다운로드",
    "업데이트 중…", "디스크 부족: 약 {need}GB 필요, 여유 {free}GB",
    "Ollama 서비스 시작 실패 — 다시 시도하세요", "배포 취소",
-   "하드웨어 감지 실패 — 다시 감지해 보세요", "버전", "다른 모델 배포 중입니다"],
+   "하드웨어 감지 실패 — 다시 감지해 보세요", "버전", "다른 모델 배포 중입니다",
+   "영상 편집/생성", "지식베이스", "다운로드됨", "남음", "속도", "예상 시간", "경과", "설치 방법", "영상 생성 모델입니다. Ollama가 아닌 ComfyUI 엔진이 필요합니다", "방법: 1) ComfyUI 설치(또는 영상 생성이 내장된 Local AI Studio); 2) ComfyUI에서 가중치 다운로드; 3) 텍스트/이미지→영상 생성. 위 Ollama 영상 편집 모델은 원클릭 배포됩니다.", "엔진", "모델 {count}개"],
  "es": ["Detectando este equipo…", "Volver a detectar", "Disco libre", "Ideal para este equipo",
    "Instalar este modelo en un clic", "Actualizar lista de modelos",
    "Buscar actualizaciones", "Lista de modelos actualizada", "Ya está actualizado",
@@ -215,7 +223,8 @@ _EXTRA_ROWS = {
    "Disco insuficiente: necesita ~{need} GB, libres {free} GB",
    "Ollama no arrancó — reintenta o reinicia el equipo", "Cancelar instalación",
    "Hardware no detectado; prueba volver a detectar", "Versión",
-   "Otro modelo se está instalando"],
+   "Otro modelo se está instalando",
+   "Vídeo editar/gen", "Base de conocimiento", "Descargado", "Restante", "Velocidad", "Tiempo restante", "Transcurrido", "Cómo instalar", "Modelo de generación de vídeo: necesita ComfyUI, no Ollama", "Cómo: 1) Instala ComfyUI (o nuestro Local AI Studio con vídeo integrado); 2) descarga los pesos en ComfyUI; 3) genera vídeo desde texto/imagen. Los modelos Ollama de edición de arriba se instalan en un clic.", "Motor", "{count} modelos"],
  "fr": ["Détection de cet ordinateur…", "Redétecter", "Disque libre", "Idéal pour cet ordinateur",
    "Installer ce modèle en un clic", "Mettre à jour la liste des modèles",
    "Rechercher des mises à jour", "Liste des modèles mise à jour", "Déjà à jour",
@@ -223,7 +232,8 @@ _EXTRA_ROWS = {
    "Disque insuffisant : ~{need} Go requis, {free} Go libres",
    "Ollama n'a pas démarré — réessayez ou redémarrez", "Annuler l'installation",
    "Matériel non détecté ; essayez de redétecter", "Version",
-   "Un autre modèle est en cours d'installation"],
+   "Un autre modèle est en cours d'installation",
+   "Vidéo montage/gén", "Base de connaissances", "Téléchargé", "Restant", "Vitesse", "Temps restant", "Écoulé", "Comment installer", "Modèle de génération vidéo : il faut ComfyUI, pas Ollama", "Comment : 1) Installez ComfyUI (ou notre Local AI Studio avec vidéo intégrée) ; 2) téléchargez les poids dans ComfyUI ; 3) générez la vidéo. Les modèles Ollama de montage ci-dessus s'installent en un clic.", "Moteur", "{count} modèles"],
  "de": ["Dieser Rechner wird erkannt…", "Erneut erkennen", "Festplatte frei",
    "Am besten für diesen Rechner", "Dieses Modell per Klick installieren",
    "Modellliste aktualisieren", "Nach Updates suchen", "Modellliste aktualisiert",
@@ -231,7 +241,8 @@ _EXTRA_ROWS = {
    "Zu wenig Speicher: ~{need} GB nötig, {free} GB frei",
    "Ollama-Dienst startete nicht — erneut versuchen oder neu starten",
    "Installation abbrechen", "Hardware nicht erkannt; erneut erkennen",
-   "Version", "Ein anderes Modell wird gerade installiert"],
+   "Version", "Ein anderes Modell wird gerade installiert",
+   "Video Schnitt/Gen", "Wissensbasis", "Heruntergeladen", "Übrig", "Geschwindigkeit", "Restzeit", "Verstrichen", "So geht's", "Videogenerierungsmodell — braucht ComfyUI, nicht Ollama", "So geht's: 1) ComfyUI installieren (oder unser Local AI Studio mit Video); 2) Gewichte in ComfyUI laden; 3) Video generieren. Die Ollama-Videoschnittmodelle oben installieren sich per Klick.", "Engine", "{count} Modelle"],
  "pt": ["Detectando este computador…", "Detectar de novo", "Disco livre",
    "Ideal para este computador", "Instalar este modelo em um clique",
    "Atualizar lista de modelos", "Verificar atualizações",
@@ -240,7 +251,8 @@ _EXTRA_ROWS = {
    "Disco insuficiente: precisa de ~{need} GB, livres {free} GB",
    "Ollama não iniciou — tente de novo ou reinicie", "Cancelar instalação",
    "Hardware não detectado; tente detectar de novo", "Versão",
-   "Outro modelo está sendo instalado"],
+   "Outro modelo está sendo instalado",
+   "Vídeo editar/gerar", "Base de conhecimento", "Baixado", "Restante", "Velocidade", "Tempo restante", "Decorrido", "Como instalar", "Modelo de geração de vídeo: precisa do ComfyUI, não do Ollama", "Como: 1) Instale o ComfyUI (ou nosso Local AI Studio com vídeo); 2) baixe os pesos no ComfyUI; 3) gere o vídeo. Os modelos Ollama de edição acima instalam em um clique.", "Motor", "{count} modelos"],
  "ru": ["Определение этого компьютера…", "Определить снова", "Свободно на диске",
    "Лучшее для этого компьютера", "Установить эту модель в один клик",
    "Обновить список моделей", "Проверить обновления", "Список моделей обновлён",
@@ -248,13 +260,15 @@ _EXTRA_ROWS = {
    "Мало места: нужно ~{need} ГБ, свободно {free} ГБ",
    "Служба Ollama не запустилась — повторите или перезагрузите компьютер",
    "Отменить установку", "Железо не определено; попробуйте снова", "Версия",
-   "Другая модель уже устанавливается"],
+   "Другая модель уже устанавливается",
+   "Видео монтаж/ген", "База знаний", "Скачано", "Осталось", "Скорость", "Осталось времени", "Прошло", "Как установить", "Модель генерации видео: нужен ComfyUI, а не Ollama", "Как: 1) Установите ComfyUI (или наш Local AI Studio с видео); 2) скачайте веса в ComfyUI; 3) генерируйте видео. Ollama-модели видеомонтажа выше ставятся в один клик.", "Движок", "Моделей: {count}"],
  "ar": ["جارٍ كشف هذا الحاسوب…", "إعادة الكشف", "مساحة القرص الحرة", "الأفضل لهذا الحاسوب",
    "تثبيت هذا النموذج بنقرة واحدة", "تحديث قائمة النماذج", "التحقق من تحديثات البرنامج",
    "حُدّثت قائمة النماذج", "أنت على أحدث إصدار", "إصدار جديد", "تنزيل التحديث",
    "جارٍ التحديث…", "مساحة غير كافية: يلزم نحو {need} غيغابايت، الحر {free}",
    "فشل بدء خدمة Ollama — حاول مجددًا أو أعد تشغيل الحاسوب", "إلغاء التثبيت",
-   "لم يُكشف العتاد؛ جرّب إعادة الكشف", "الإصدار", "نموذج آخر قيد التثبيت"],
+   "لم يُكشف العتاد؛ جرّب إعادة الكشف", "الإصدار", "نموذج آخر قيد التثبيت",
+   "فيديو تحرير/توليد", "قاعدة المعرفة", "تم التنزيل", "المتبقي", "السرعة", "الوقت المتبقي", "المنقضي", "طريقة التثبيت", "نموذج توليد فيديو: يحتاج محرك ComfyUI لا Ollama", "الطريقة: 1) ثبّت ComfyUI (أو Local AI Studio لدينا مع توليد الفيديو)؛ 2) نزّل الأوزان في ComfyUI؛ 3) ولّد الفيديو. نماذج تحرير الفيديو Ollama أعلاه تُثبّت بنقرة واحدة.", "المحرك", "{count} نموذج"],
 }
 for _lang, _row in _EXTRA_ROWS.items():
     assert len(_row) == len(_EXTRA_KEYS), _lang
@@ -408,7 +422,7 @@ opacity:0;pointer-events:none;transition:.22s;max-width:82vw;text-align:center;z
 const UI = __UI_JSON__;
 const LANG_NAMES = {"zh-CN":"简体中文","en":"English","ja":"日本語","ko":"한국어",
 "es":"Español","fr":"Français","de":"Deutsch","pt":"Português","ru":"Русский","ar":"العربية"};
-const USES = ["all","chinese","code","reasoning","general","vision"];
+const USES = ["all","chinese","code","reasoning","general","vision","video","embedding"];
 const COLORS = ["#8b5cf6","#3b82f6","#14b8a6","#f59e0b","#ec4899","#22c55e","#6366f1","#ef4444","#64748b"];
 let lang = localStorage.getItem("llm-lang") || "__DEFAULT_LANG__";
 if (!UI[lang]) lang = "zh-CN";
@@ -417,6 +431,25 @@ const $ = s => document.querySelector(s);
 const ui = () => UI[lang];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmtBytes(n){ n=+n||0; if(n<1000) return n+" B";
+  const u=["KB","MB","GB","TB"]; let i=-1;
+  do{ n/=1000; i++; }while(n>=1000&&i<u.length-1);
+  return n.toFixed(n>=100?0:n>=10?1:2)+" "+u[i]; }
+function fmtEta(sec){ if(sec==null||!isFinite(sec)) return "—";
+  sec=Math.max(0,Math.round(sec));
+  if(sec<60) return sec+"s";
+  if(sec<3600) return Math.floor(sec/60)+"m "+(sec%60)+"s";
+  return Math.floor(sec/3600)+"h "+Math.floor(sec%3600/60)+"m"; }
+function progressLine(j){ const u=ui(); if(!j) return "";
+  const parts=[];
+  if(j.total_bytes) parts.push(`${u.downloaded_label} ${fmtBytes(j.downloaded_bytes)} / ${fmtBytes(j.total_bytes)}`);
+  else if(j.downloaded_bytes) parts.push(`${u.downloaded_label} ${fmtBytes(j.downloaded_bytes)}`);
+  if(j.total_bytes) parts.push(`${u.remaining_label} ${fmtBytes(j.remaining_bytes)}`);
+  if(j.speed_bps) parts.push(`${u.speed_label} ${fmtBytes(j.speed_bps)}/s`);
+  if(j.eta_seconds!=null&&j.total_bytes) parts.push(`${u.eta_label} ${fmtEta(j.eta_seconds)}`);
+  const el=j.started_at?Math.max(0,(Date.now()/1000-j.started_at)):(j.elapsed_seconds||0);
+  if(el>=2) parts.push(`${u.elapsed_label} ${fmtEta(el)}`);
+  return parts.join(" · "); }
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),3200); }
 function colorOf(m){ let h=0; for (const c of m.platform) h=(h*31+c.charCodeAt(0))>>>0;
@@ -498,8 +531,10 @@ function renderSide(){
 }
 function getBtn(m){
   const u = ui();
+  if (m.engine && m.engine !== "ollama")
+    return `<button class="get" data-how="${esc(m.tag)}">${esc(u.how_install)}</button>`;
   if (job && job.tag === m.tag && job.status === "running")
-    return `<button class="get" disabled>${esc(u.deploying)} ${job.progress||0}%</button>`;
+    return `<button class="get" disabled>${esc(u.deploying)} ${(+job.progress||0).toFixed(1)}%</button>`;
   if (m.installed) return `<button class="get" disabled>${esc(u.deployed)}</button>`;
   return `<button class="get" data-get="${esc(m.tag)}">${esc(u.get)}</button>`;
 }
@@ -526,9 +561,12 @@ function render(){
   const installedOnly = view.kind === "installed";
   let models = state.models.filter(m => !installedOnly || m.installed);
   const rec = models.filter(m => m.recommended && m.tier !== "no");
-  if (use !== "all") models = models.filter(m => m.strengths.includes(use));
+  if (use !== "all") models = models.filter(m => m.strengths.includes(use))
+    .slice().sort((a,b)=>({fast:0,ok:1,no:2}[a.tier]-{fast:0,ok:1,no:2}[b.tier])
+      || a.size_gb-b.size_gb);
   if (query) models = models.filter(m =>
-    (m.name+" "+m.platform+" "+m.tag).toLowerCase().includes(query));
+    (m.name+" "+m.platform+" "+m.tag+" "+m.note+" "+m.strengths.join(" "))
+      .toLowerCase().includes(query));
   const best = state.models.find(m => m.tag === state.best_tag);
   const banner = updateInfo && updateInfo.update
     ? `<div class="banner show"><b>${esc(u.new_version)} ${esc(updateInfo.latest)}</b>
@@ -550,7 +588,7 @@ function render(){
     ${!installedOnly && use==="all" && !query && rec.length ? `<section>
       <div class="sec-head"><h2>${esc(u.recommended)}</h2></div>
       <div class="grid">${rec.map(row).join("")}</div></section>` : ""}
-    <section><div class="sec-head"><h2>${esc(installedOnly?u.nav_installed:u.all_models)}</h2></div>
+    <section><div class="sec-head"><h2>${esc(installedOnly?u.nav_installed:u.all_models)}${installedOnly?"":" · "+esc(u.models_count.replace("{count}",state.models.length))}</h2></div>
     ${models.length ? `<div class="grid">${models.map(row).join("")}</div>`
       : `<div class="note">${esc(installedOnly?u.installed_empty:"—")}</div>`}
     </section></div>`;
@@ -579,12 +617,16 @@ function renderDetail(main){
       <div class="dactions">${m.installed
         ? `<button class="get big" id="gochat">${esc(u.nav_chat)}</button>
            <button class="ghost" id="remove">${esc(u.remove)}</button>`
+        : (m.engine && m.engine !== "ollama")
+        ? `<button class="get big" disabled>${esc(u.how_install)}</button>`
         : `<button class="get big" data-get="${esc(m.tag)}" ${running?"disabled":""}>
-             ${esc(running?u.deploying+" "+(job.progress||0)+"%":u.get)}</button>`}
+             ${esc(running?u.deploying+" "+(+job.progress||0).toFixed(1)+"%":u.get)}</button>`}
       </div>
       ${running?`<div class="prog"><i style="width:${job.progress||0}%"></i></div>
-        <div class="progtext">${esc(job.message||"")}
+        <div class="progtext"><b>${(+job.progress||0).toFixed(1)}%</b> ${esc(job.message||"")}<br>
+        ${esc(progressLine(job))}
         <button class="ghost" id="canceldeploy">${esc(u.cancel_deploy)}</button></div>`:""}
+      ${(m.engine && m.engine !== "ollama")?`<p class="desc">${esc(u.comfyui_steps)}</p>`:""}
     </div></div>
     <section><div class="sec-head"><h2>${esc(u.details)}</h2></div>
     <p class="desc">${esc(m.note)}</p>
@@ -593,6 +635,7 @@ function renderDetail(main){
       <div><dt>${esc(u.params)}</dt><dd>${m.params_b}B</dd></div>
       <div><dt>${esc(u.platform)}</dt><dd>${esc(m.platform)}</dd></div>
       <div><dt>${esc(u.tag)}</dt><dd>${esc(m.tag)}</dd></div>
+      <div><dt>${esc(u.engine_label)}</dt><dd>${esc(m.engine==="comfyui"?"ComfyUI":"Ollama")}</dd></div>
     </dl></section></div>`;
   const cd = $("#canceldeploy");
   if (cd) cd.onclick = async ()=>{ await api("/api/cancel",{id:job.id});
@@ -655,7 +698,7 @@ async function pollJob(){
   if (!job) return;
   try{ job = await api("/api/job?id="+encodeURIComponent(job.id)); }catch(e){ return; }
   render();
-  if (job.status==="running"){ setTimeout(pollJob, 900); return; }
+  if (job.status==="running"){ setTimeout(pollJob, 500); return; }
   toast(job.status==="done" ? ui().done : (job.message || ui().failed));
   const tag = job.tag; job = null; chatTag = tag; await load();
   view={kind:"detail",tag}; renderSide(); render();

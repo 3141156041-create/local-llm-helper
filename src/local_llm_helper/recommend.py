@@ -20,6 +20,10 @@ def recommend(hw: Hardware, use_case: str = "general", limit: int = 8, catalog=N
     """返回 [(model, tier)]，按用途匹配+档位+参数量排序，只含能跑的。"""
     scored = []
     for m in (CATALOG if catalog is None else catalog):
+        if getattr(m, "engine", "ollama") != "ollama" and use_case != "video":
+            continue  # 视频生成模型不能聊天，不进聊天推荐
+        if use_case != "embedding" and m.strengths == ("embedding",):
+            continue
         t = tier(m, hw)
         if t == "no":
             continue
@@ -35,6 +39,11 @@ def recommend(hw: Hardware, use_case: str = "general", limit: int = 8, catalog=N
             score += 15
         if use_case == "reasoning" and m.platform == "深度求索":
             score += 10
+        if use_case == "general" and m.platform in (
+                "阿里通义", "Meta", "Google", "OpenAI", "深度求索"):
+            score += 10
+        if use_case == "video" and getattr(m, "engine", "ollama") == "ollama":
+            score += 15  # 可一键部署的视频剪辑辅助优先于需 ComfyUI 的
         score += min(m.params_b, 35)  # 同档越大越好，封顶防70B霸榜
         scored.append((score, m, t))
     scored.sort(key=lambda x: -x[0])

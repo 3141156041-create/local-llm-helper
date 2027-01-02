@@ -18,16 +18,17 @@
 ## 它能做什么
 
 1. **检测硬件**：内存、显存（NVIDIA / 苹果统一内存）、CPU，Windows / macOS / Linux 通用
-2. **模型库**：各大平台开源模型一网打尽
-   - 阿里通义 Qwen2.5 / Qwen3 / Qwen-Coder（中文写作首选）
-   - 深度求索 DeepSeek-R1 蒸馏版（推理）
-   - Meta Llama 3.1 / 3.2 / 3.3
-   - Google Gemma 3（带看图）
-   - 微软 Phi-4（小参数高推理）
-   - OpenAI gpt-oss 20B / 120B
-   - Mistral、智谱 GLM、零一万物 Yi
-3. **按硬件推荐**：每个模型标明 ⚡全速（全显存）/ 🐢能跑（内存卸载）/ ❌跑不动，并按用途（中文/代码/推理/通用/看图）排序
-4. **一键部署**：自动安装 [Ollama](https://ollama.com)（Windows winget 静默安装、失败自动下载官方安装包；macOS Homebrew 或官方压缩包；Linux 官方脚本），部署前查磁盘空间，下载进度实时显示、可取消，部署完直接聊天
+2. **模型库**：93 个模型，各大平台开源模型一网打尽
+   - 阿里通义 Qwen2.5 / Qwen3 / Qwen-Coder / QwQ（中文写作首选，0.5B–72B 全档位）
+   - 深度求索 DeepSeek-R1 蒸馏版 / DeepSeek-Coder（推理与代码）
+   - Meta Llama 3.1 / 3.2 / 3.3 / 4 Scout、Google Gemma 2/3、微软 Phi-3/4
+   - OpenAI gpt-oss、Mistral 全家（Nemo/Codestral/Devstral/Magistral/Large）
+   - 智谱 GLM、零一万物 Yi、InternLM、Cohere、Hermes、Granite、Falcon 等
+   - **视频剪辑**：Qwen2.5-VL / Qwen3-VL / LLaVA / MiniCPM-V（看画面、写分镜/字幕/脚本，一键部署）
+   - **视频生成**：Wan2.2 / FramePack / LTX-Video / CogVideoX / HunyuanVideo（需 ComfyUI 引擎，详情页有安装方法）
+   - **知识库向量**：BGE-M3 / Nomic Embed 等（本地检索/RAG）
+3. **按硬件推荐**：每个模型标明 ⚡全速（全显存）/ 🐢能跑（内存卸载）/ ❌跑不动，并按用途（中文/代码/推理/通用/看图/视频剪辑生成/知识库）排序
+4. **一键部署**：自动安装 [Ollama](https://ollama.com)（Windows winget 静默安装、失败自动下载官方安装包；macOS Homebrew 或官方压缩包；Linux 官方脚本），部署前查磁盘空间，**下载进度字节级实时显示**（百分比、已下载/总大小、还剩多少、实时速度、预计剩余时间），可取消，部署完直接聊天
 5. **在线更新**：模型列表从仓库 `catalog.json` 在线拉取（新模型不用重装软件），软件本身查 GitHub Releases 新版并一键下载；命令行 `local-llm-helper update`
 
 ## 快速开始
@@ -68,7 +69,7 @@ local-llm-helper deploy qwen2.5:14b --yes  # 一键部署指定模型
 ## 路线图
 
 - [ ] 图形界面向导
-- [ ] 模型下载进度与断点续传提示
+- [x] 模型下载字节级实时进度（已下载/剩余/速度/预计时间）
 - [ ] 一键配 Open WebUI / 局域网共享
 - [ ] 量化档位选择（Q4/Q5/Q8）
 
